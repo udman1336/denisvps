@@ -79,7 +79,6 @@ if ($query->num_rows < 1) {
 <html lang="en" class="bg-[#09090d] text-white overflow-x-hidden">
 
 <head>
-    <script src="https://publisher.linkvertise.com/cdn/linkvertise.js"></script><script>linkvertise(1224696, {whitelist: [], blacklist: [""]});</script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

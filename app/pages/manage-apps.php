@@ -1,9 +1,3 @@
-<html lang="en" class="bg-[#09090d] text-white overflow-x-hidden">
-<head>
-    <script src="https://publisher.linkvertise.com/cdn/linkvertise.js"></script><script>linkvertise(1224696, {whitelist: [], blacklist: [""]});</script>
-</head>
-</html>
-
 <?php
 if ($_SESSION['role'] == "Reseller") {
     header("location: ./?page=reseller-licenses");

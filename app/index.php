@@ -72,7 +72,6 @@ if (!$_SESSION['app']) // no app selected yet
 <html lang="en" class="bg-[#09090d] text-white overflow-x-hidden dark">
 
 <head>
-    <script src="https://publisher.linkvertise.com/cdn/linkvertise.js"></script><script>linkvertise(1224696, {whitelist: [], blacklist: [""]});</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link rel="stylesheet" href="https://cdn.keyauth.cc/v3/scripts/highlight.css">
