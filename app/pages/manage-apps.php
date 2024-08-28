@@ -90,7 +90,7 @@ if (isset($_POST['create_app'])) {
         'haval128,5'
     );
     $sellerkey = hash($algos[array_rand($algos)], misc\etc\generateRandomString());
-    $format = $appname . "-******-******";
+    $format = $appname . "-****-****";
     misc\mysql\query("INSERT INTO `subscriptions` (`name`, `level`, `app`) VALUES ('default', '1', ?)", [$clientsecret]);
     $query = misc\mysql\query("INSERT INTO `apps` (`owner`, `name`, `secret`, `ownerid`, `enabled`, `hwidcheck`, `sellerkey`, `format`) VALUES (?, ?, ?, ?, '1', '1', ?, ?)", [$_SESSION['username'], $appname, $clientsecret, $_SESSION['ownerid'], $sellerkey, $format]);
 
