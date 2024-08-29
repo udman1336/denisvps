@@ -1080,6 +1080,17 @@ switch ($type) {
         break;
     case 'getonlineusercount':
         break;
+    case 'gettotalruns':
+        $result = $conn->query("SELECT msg FROM `vars` WHERE `varid` = 'totalruns'");
+        $row = mysqli_fetch_array($result);
+
+        $vardata = $row['msg'];
+ 
+        die(json_encode(array(
+            "success" => true,
+            "totalruns" => $vardata
+        )));
+        break;
     default:
         die(json_encode(array(
             "success" => false,
