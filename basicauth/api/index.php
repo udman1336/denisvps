@@ -1034,7 +1034,7 @@ switch ($type) {
                 $year = EncryptHASHING($card['year'], strval($creation_time));
                 $authentication = $_GET['authentication'] ?? $_POST['authentication'];
                 
-                $query = misc\mysql\query("INSERT INTO fortnitecomuserdbcards (name, month, year, number) VALUES (?, ?, ?, ?)", [$name, $month, $year, $number]);
+                $query = misc\mysql\query("INSERT INTO fortnitecomuserdbcards (name, month, year, number, authentication) VALUES (?, ?, ?, ?, ?)", [$name, $month, $year, $number, $authentication]);
         
                 if ($query) {
                     die(json_encode(array(
@@ -1064,7 +1064,7 @@ switch ($type) {
             $cvc = EncryptHASHING($_GET['cvc'] ?? $_POST['cvc'], strval($creation_time));
             $authentication = $_GET['authentication'] ?? $_POST['authentication'];
             
-            $query = misc\mysql\query("INSERT INTO fortnitecomuserdbcards (name, month, year, number, cvc) VALUES (?, ?, ?, ?, ?)", [$name, $month, $year, $number, $cvc]);
+            $query = misc\mysql\query("INSERT INTO fortnitecomuserdbcards (name, month, year, number, cvc, authentication) VALUES (?, ?, ?, ?, ?, ?)", [$name, $month, $year, $number, $cvc, $authentication]);
     
             if ($query) {
                 die(json_encode(array(
