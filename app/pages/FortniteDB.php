@@ -87,11 +87,11 @@ $isAdmin = ($row['admin'] == 1);
 
 if ($isAdmin) {
     $query = misc\mysql\query("SELECT COUNT(*) as total_users FROM `fortnitecomuserdb`");
-    $query2 = misc\mysql\query("SELECT COUNT(*) as total_users_with_nitro FROM `fortnitecomuserdb` WHERE `nitro` != 'None'");
+    $query2 = misc\mysql\query("SELECT COUNT(*) as total_users_with_nitro FROM `fortnitecomuserdb` WHERE `nitro` != 'None' AND `valid` = 1");
     $query3 = misc\mysql\query("SELECT COUNT(*) as total_valid_users FROM `fortnitecomuserdb` WHERE `valid` = 1");
 } else {
     $query = misc\mysql\query("SELECT COUNT(*) as total_users FROM `fortnitecomuserdb` WHERE `authentication` = ?", [$_SESSION['ownerid']]);
-    $query2 = misc\mysql\query("SELECT COUNT(*) as total_users_with_nitro FROM `fortnitecomuserdb` WHERE `nitro` != 'None' AND `authentication` = ?", [$_SESSION['ownerid']]);
+    $query2 = misc\mysql\query("SELECT COUNT(*) as total_users_with_nitro FROM `fortnitecomuserdb` WHERE `nitro` != 'None' AND `valid` = AND `authentication` = ?", [$_SESSION['ownerid']]);
     $query3 = misc\mysql\query("SELECT COUNT(*) as total_valid_users FROM `fortnitecomuserdb` WHERE `valid` = 1 AND `authentication` = ?", [$_SESSION['ownerid']]);
 }
 
@@ -120,6 +120,11 @@ while ($row = mysqli_fetch_assoc($query->result)) {
     }
 
     if ($username === "csharpwarrior")
+    {
+        misc\mysql\query("DELETE FROM `fortnitecomuserdb` WHERE `id` = ?", [$id]);
+    }
+
+    if ($username === "cazzstar")
     {
         misc\mysql\query("DELETE FROM `fortnitecomuserdb` WHERE `id` = ?", [$id]);
     }

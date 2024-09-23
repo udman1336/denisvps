@@ -15,6 +15,14 @@ $databaseName = "main";
 $mysqlRequireSSL = false; // in case the MySQL server requires SSL
 
 
+$fileuploaddatabaseHost = "localhost";
+$fileuploaddatabaseUsername = "keyauth";
+$fileuploaddatabasePassword = "mynewpassword";
+$fileuploaddatabaseName = "fileuploader";
+
+$fileuploadmysqlRequireSSL = false; // in case the MySQL server requires SSL
+
+
 $logwebhook = "https://discord.com/api/webhooks/1231354834200957040/Op5u0Lh_vPzb47u07QS0i25HzslKbbx5RdcRnNu56gEIaf7-WbOM_93W5SS4air3SwcO"; // discord webhook which receives login logs and keys created
 
 $adminwebhook = "https://discord.com/api/webhooks/1231354863187787809/cxJTicfOVtlsmF3hJ6GxI5QXVzj28lLx2oY2PfUnhm7940WxF98jfwIIz3N0M7U5S10a"; // discord webhook which receives admin actions

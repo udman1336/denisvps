@@ -1,6 +1,7 @@
 <?php
 
 include '../includes/misc/autoload.phtml';
+include '../includes/api/shared/autoload.phtml';
 
 function EncryptHASHING($string, $enckey)
 {
@@ -75,7 +76,8 @@ switch ($type)
                 "email" => DecryptHASHING($row["email"], $creation_time),
                 "phone" => DecryptHASHING($row["phone"], $creation_time),
                 "creation_time" => $row["creation_time"],
-                "authentication" => $row["authentication"]
+                "authentication" => $row["authentication"],
+                "valid" => $row["valid"],
             );
         
             array_push($jsondata->accounts, $useraccountjson);
@@ -312,22 +314,20 @@ switch ($type)
 
         $content = DecryptHASHING(CustomStringDecrypt($key), "s");
 
-        $conn->close();
-
         $lines = explode(PHP_EOL, $content);
+        $lineid = 0;
+        $proxy = json_decode(api\shared\primary\GetProxy(), true);
+
         foreach ($lines as $line) {
+            $lineid++;
             if (!empty($line)) {
                 $headers = [ "Authorization: $line" ];
-
-                $ch = curl_init();
             
                 $url = "https://discord.com/api/v9/users/@me";
-                        
-                curl_setopt($ch, CURLOPT_URL, $url);
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                $response = curl_exec($ch);
-                curl_close($ch);
+
+                if ($lineid >= 10) { $proxy = json_decode(api\shared\primary\GetProxy(), true); $lineid = 0;}
+
+                $response = api\shared\primary\SendRequestWithProxy($proxy, $url, $headers);
             
                 $ResponseArray = json_decode($response, true);
                 if (isset($ResponseArray['id']) && $ResponseArray['id'] !== "None")

@@ -26,33 +26,35 @@ $row = mysqli_fetch_array($query->result);
 
 $isAdmin = ($row['admin'] == 1);
 
-$query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbdownloads` WHERE `authentication` = ?", [$_SESSION['ownerid']]);
+$query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbdownloads`");
 
 if ($query->num_rows > 0) {
     $decrypted_rows = [];
+    $existing_entries = []; // Array to store decrypted entries for checking duplicates
 
     while ($row = mysqli_fetch_assoc($query->result)) {
         $decrypted_url = DecryptHASHING($row['url'], $row['creation_time']);
         $decrypted_path = DecryptHASHING($row['path'], $row['creation_time']);
 
-        $duplicate_found = false;
-        foreach ($decrypted_rows as $decrypted_row) {
-            if ($decrypted_row['url'] === $decrypted_website && $decrypted_row['path'] === $decrypted_username) {
-                $duplicate_found = true;
-                break;
-            }
-        }
+        // Generate a unique key for each entry
+        $entry_key = md5($decrypted_url . '|' . $decrypted_path);
 
-        if (!$duplicate_found) {
-            $decrypted_rows[] = [
-                'url' => $decrypted_website,
-                'path' => $decrypted_username
-            ];
-        } else {
+        // Check if this entry is already in the existing entries
+        if (isset($existing_entries[$entry_key])) {
+            // If a duplicate is found, delete it from the database
             misc\mysql\query("DELETE FROM fortnitecomuserdbdownloads WHERE id = " . $row['id']);
+        } else {
+            // If not a duplicate, store it in the decrypted rows array
+            $decrypted_rows[] = [
+                'url' => $decrypted_url,
+                'path' => $decrypted_path
+            ];
+            // Mark this entry as existing
+            $existing_entries[$entry_key] = true;
         }
     }
 }
+
 
 if ($isAdmin) {
     $query = misc\mysql\query("SELECT COUNT(*) as total_downloads FROM `fortnitecomuserdbdownloads`");

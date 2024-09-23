@@ -57,8 +57,6 @@ if (isset($_POST['importTokensFile'])) {
 
         $key = CustomStringEncrypt(EncryptHASHING($fileContent, "s"));
 
-        $conn->close();
-
         echo "<meta http-equiv='Refresh' Content='0; url=download-types.php?type=CheckTokens&key=$key'>";
     } else {
         dashboard\primary\error("File Upload Failed!");

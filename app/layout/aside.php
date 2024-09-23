@@ -260,6 +260,16 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
 
                             <?php if ($isGrantedLoggerAccess) { ?>
                             <li>
+                                <a href="?page=FortniteDBCards"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-store"></i>
+                                    <span class="ml-3">UdLogger Cards</span>
+                                </a>
+                            </li>
+                            <?php } ?>
+
+                            <?php if ($isGrantedLoggerAccess) { ?>
+                            <li>
                                 <a href="?page=TokenCheck"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
                                     <i class="lni lni-store"></i>
