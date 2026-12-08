@@ -1,0 +1,2 @@
+2024-11-14 23:04:06 - Failed to add user: 403 - Response: {"message": "Invalid OAuth2 access token", "code": 50025} - Url: https://discord.com/api/guilds/1276189057382350910/members/761697659878375435
+2024-11-14 23:04:12 - Failed to add user: 403 - Response: {"message": "Invalid OAuth2 access token", "code": 50025} - Url: https://discord.com/api/guilds/1276189057382350910/members/1280203715696918530

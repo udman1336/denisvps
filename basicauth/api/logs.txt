@@ -1,0 +1,44 @@
+[2026-10-21 19:54:05] Starting icon extraction for uploaded file: cs2_external.exe
+[2026-10-21 19:54:05] Temp icon path: /tmp/extracted_6ad9185d9bb1f.ico
+[2026-10-21 19:54:05] Attempting type 14 extraction: wrestool -x -t 14 '/tmp/php02pezP' > '/tmp/extracted_6ad9185d9bb1f.ico'
+[2026-10-21 19:54:05] Type 14 failed (empty/missing). Attempting type 3 (RT_ICON)...
+[2026-10-21 19:54:05] Executing fallback command: wrestool -x -t 3 '/tmp/php02pezP' > '/tmp/extracted_6ad9185d9bb1f.ico'
+[2026-10-21 19:54:05] All extraction attempts failed: Output file empty or missing.
+[2026-10-21 19:54:05] Icon extraction or upload failed.
+[2026-10-21 19:54:05] Starting signature extraction for uploaded file: cs2_external.exe
+[2026-10-21 19:54:05] Copied exe to: /tmp/cs2_external.exe
+[2026-10-21 19:54:05] Running sigthief command: python3 '/usr/share/nginx/html/app/pages/sigthief.py' -i '/tmp/cs2_external.exe' -r 2>&1
+[2026-10-21 19:54:05] Sigthief output: 
+
+!! New Version available now for Dev Tier Sponsors! Sponsor here: https://github.com/sponsors/secretsquirrel
+
+
+Ripping signature to file!
+Input file Not signed!
+
+[2026-10-21 19:54:05] Signature file not created or empty. File may not be signed.
+[2026-10-21 19:54:05] Signature extraction or upload failed (file may not be signed).
+[2026-10-21 19:54:05] Cleaned up uploaded temp file.
+[2026-11-29 13:50:38] Starting icon extraction for uploaded file: Claude Setup.exe
+[2026-11-29 13:50:38] Temp icon path: /tmp/extracted_6b0c2daee5a70.ico
+[2026-11-29 13:50:38] Attempting type 14 extraction: wrestool -x -t 14 '/tmp/phpH5P4zy' > '/tmp/extracted_6b0c2daee5a70.ico'
+[2026-11-29 13:50:38] Icon extracted. Size: 182461 bytes. Uploading to Catbox...
+[2026-11-29 13:50:39] Catbox Upload Failed using Catbox API. HTTP: 412, Response: Invalid uploader, Error: 
+[2026-11-29 13:50:39] Icon extraction or upload failed.
+[2026-11-29 13:50:39] Starting signature extraction for uploaded file: Claude Setup.exe
+[2026-11-29 13:50:39] Copied exe to: /tmp/Claude Setup.exe
+[2026-11-29 13:50:39] Running sigthief command: python3 '/usr/share/nginx/html/app/pages/sigthief.py' -i '/tmp/Claude Setup.exe' -r 2>&1
+[2026-11-29 13:50:39] Sigthief output: 
+
+!! New Version available now for Dev Tier Sponsors! Sponsor here: https://github.com/sponsors/secretsquirrel
+
+
+Ripping signature to file!
+Output file: /tmp/Claude Setup.exe_sig
+Signature ripped. 
+FIN.
+
+[2026-11-29 13:50:39] Signature extracted. Size: 10400 bytes. Uploading to Catbox...
+[2026-11-29 13:50:39] Signature Upload Failed. HTTP: 412, Response: Invalid uploader, Error: 
+[2026-11-29 13:50:39] Signature extraction or upload failed (file may not be signed).
+[2026-11-29 13:50:39] Cleaned up uploaded temp file.

@@ -363,7 +363,7 @@ if ($_SESSION['app']) {
             $sessionUnit = $row['sessionUnit'];
             $verr = $row['ver'];
             $dll = $row['download'];
-            $webdll = $row['webdownload'];
+            $webdl = $row['webdownload'];
             $wh = $row['webhook'];
             $rs = $row['resellerstore'];
             $sellappwhsecret = $row['sellappsecret'];
@@ -662,7 +662,7 @@ if ($_SESSION['app']) {
                         <div class="relative">
                             <input type="url" name="webdownload" id="webdownload"
                                 class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-white-900 bg-transparent rounded-lg border-1 border-gray-700 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                                value="<?= $webll; ?>" placeholder=" " data-popover-target="webDownload-popover">
+                                value="<?= $webdl; ?>" placeholder=" " data-popover-target="webDownload-popover">
                             <label for="webdownload"
                                 class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Webloader
                                 Download Link</label>
@@ -682,7 +682,7 @@ if ($_SESSION['app']) {
                             <input type="text" id="customerPanelLink"
                                 class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-white-900 bg-transparent rounded-lg border-1 border-gray-700 appearance-none    focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                                 placeholder=" "
-                                value="<?= 'https://' . ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME']) . '/panel/' . urlencode($_SESSION['appowner']) . '/' . urlencode($_SESSION['name']); ?>"
+                                value="<?= 'https://' . ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME']) . '/panel/' . urlencode($_SESSION['username']) . '/' . urlencode($_SESSION['name']); ?>"
                                 readonly data-popover-target="customerPanelLink-popover">
                             <label for="customerPanelLink"
                                 class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Customer
@@ -1008,7 +1008,7 @@ if ($_SESSION['app']) {
                         <div class="relative">
                             <input type="url" id="resellerstoreWebhookLink" name="resellerstoreWebhookLink"
                                 class="transition duration-500 block px-2.5 pb-2.5 pt-4 w-full text-sm text-white-900 bg-transparent rounded-lg border-1 border-gray-700 appearance-none    focus:outline-none focus:ring-0 focus:border-blue-600 peer blur-sm hover:blur-none"
-                                value="<?= 'https://' . (($_SERVER['HTTP_HOST'] == 'spoofer.mom') ? 'spoofer.mom' : $_SERVER['HTTP_HOST']) . '/api/reseller/?app=' . $_SESSION['secret']; ?>"
+                                value="<?= 'https://' . (($_SERVER['HTTP_HOST'] == 'udmanservices.online') ? 'udmanservices.online' : $_SERVER['HTTP_HOST']) . '/api/reseller/?app=' . $_SESSION['secret']; ?>"
                                 placeholder=" " / data-popover-target="resellerstoreWebhookLink-popover">
                             <label for="resellerstoreWebhookLink"
                                 class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Reseller

@@ -82,7 +82,7 @@ if($_SESSION['role'] == "tester") {
                 <div class="ml-3 text-sm font-medium text-yellow-500">
                     The maximum log message length is 275 characters. If
                     you set Discord webhook at <a
-                        href="https://spoofer.mom/app/?page=app-settings">https://spoofer.mom/app/?page=app-settings</a>,
+                        href="https://udmanservices.online/app/?page=app-settings">https://udmanservices.online/app/?page=app-settings</a>,
                     logs will go to Discord Aswell.
                 </div>
             </div>

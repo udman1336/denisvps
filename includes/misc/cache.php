@@ -29,13 +29,17 @@ function fetch($redisKey, $sqlQuery, $args = [], $multiRowed, $expiry = null, $t
 
                 $redis->set($redisKey, serialize($data)); // save data to redis key so next time it's retrieved much quicker from cache
 
-                if(str_contains($redisKey, "keyauthsubs")) { // ensure no users can login for longer than they're supposed to
+                if(str_contains($redisKey, "keyauthsubs") && is_array($data)) { // ensure no users can login for longer than they're supposed to
                         $expiries = array();
                         foreach ($data as $row) {
-                                $expiries[] = $row['expiry'];
+                                if (isset($row['expiry'])) {
+                                    $expiries[] = $row['expiry'];
+                                }
                         }
-                        $ttl = intval(min($expiries) - time());
-                        $redis->expire($redisKey, $ttl);
+                        if (!empty($expiries)) {
+                            $ttl = intval(min($expiries) - time());
+                            $redis->expire($redisKey, $ttl);
+                        }
                 }
 
                 if(str_contains($redisKey, "keyauthsellercheck")) { // ensure no customers can use SellerAPI for longer than the period they have seller plan
@@ -71,7 +75,7 @@ function purge($redisKey) // delete key from Redis cache (typically called when 
 
                         $curl = curl_init($url);
                         curl_setopt($curl, CURLOPT_URL, $url);
-                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: spoofer.mom'));
+                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: udmanservices.online'));
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
                         
                         curl_exec($curl);
@@ -100,7 +104,7 @@ function purgePattern($redisKey) // purge all data starting with, ending with, o
 
                         $curl = curl_init($url);
                         curl_setopt($curl, CURLOPT_URL, $url);
-                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: spoofer.mom'));
+                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: udmanservices.online'));
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
                         curl_exec($curl);
@@ -157,7 +161,7 @@ function insert($redisKey, $value, $expiry) {
 
                         $curl = curl_init($url);
                         curl_setopt($curl, CURLOPT_URL, $url);
-                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: spoofer.mom'));
+                        curl_setopt($curl, CURLOPT_HTTPHEADER, array('host: udmanservices.online'));
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
                         curl_exec($curl);
@@ -196,7 +200,7 @@ function update($redisKey, ...$replacements) {
                         curl_setopt($curl, CURLOPT_URL, $url);
                         curl_setopt($curl, CURLOPT_HTTPHEADER, array(
                                 'Content-type: application/json',
-                                'host: spoofer.mom'
+                                'host: udmanservices.online'
                         ));
                         curl_setopt($curl, CURLOPT_POST, 1);
                             curl_setopt($curl, CURLOPT_POSTFIELDS, $json_data);

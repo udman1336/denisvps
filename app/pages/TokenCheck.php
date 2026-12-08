@@ -19,37 +19,50 @@ function DecryptHASHING($string, $enckey)
     return openssl_decrypt(hex2bin($string), 'aes-256-cbc', substr(hash('sha256', $enckey), 0, 32), OPENSSL_RAW_DATA, substr(hash('sha256', $_POST['init_iv']), 0, 16));
 }
 
-$servername = "localhost";
-$username = "keyauth";
-$password = "mynewpassword";
-$database = "main";
+$conn = \misc\mysql\getConnection();
 
-$conn = new mysqli($servername, $username, $password, $database);
-
-function CustomStringEncrypt($string) {
+function CustomStringEncrypt(string $string) {
     global $conn;
 
-    do {
-        $key = sha1(misc\etc\generateRandomString(10));
-        $result = $conn->query("SELECT COUNT(*) FROM customencryptiondb WHERE stringkey = '$key'");
-        $row = $result->fetch_row();
-        $keyExists = $row[0] > 0;
-    } while ($keyExists);
+    $maxAttempts = 5;
 
-    $query = "INSERT INTO customencryptiondb (stringraw, stringkey) VALUES (?, ?)";
-    $stmt = $conn->prepare($query);
+    for ($i = 0; $i < $maxAttempts; $i++) {
 
-    if ($stmt) {
+        $key = sha1(misc\etc\generateRandomString(30));
+
+        $result = $conn->query("SELECT COUNT(*) AS c FROM customencryptiondb WHERE stringkey = '$key'");
+
+        if (!$result) {
+            return false;
+        }
+
+        $row = $result->fetch_assoc();
+        $keyExists = ((int)$row['c'] > 0);
+
+        $result->free();
+
+        if ($keyExists) {
+            continue;
+        }
+
+        $stmt = $conn->prepare("INSERT INTO customencryptiondb (stringraw, stringkey) VALUES (?, ?)");
+
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("ss", $string, $key);
+
         if ($stmt->execute()) {
+            $stmt->close();
             return $key;
         }
+
+        $stmt->close();
     }
 
     return false;
 }
-
-
 
 if (isset($_POST['importTokensFile'])) {
     if ($_FILES['file_input']['error'] == UPLOAD_ERR_OK) {

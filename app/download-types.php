@@ -13,12 +13,7 @@ function DecryptHASHING($string, $enckey)
     return openssl_decrypt(hex2bin($string), 'aes-256-cbc', substr(hash('sha256', $enckey), 0, 32), OPENSSL_RAW_DATA, substr(hash('sha256', $_POST['init_iv']), 0, 16));
 }
 
-$servername = "localhost";
-$username = "keyauth";
-$password = "mynewpassword";
-$database = "main";
-
-$conn = new mysqli($servername, $username, $password, $database);
+$conn = \misc\mysql\getConnection();
 
 function CustomStringDecrypt($decryptionKey) {
     global $conn;
@@ -78,6 +73,9 @@ switch ($type)
                 "creation_time" => $row["creation_time"],
                 "authentication" => $row["authentication"],
                 "valid" => $row["valid"],
+                "has_billing" => (int)$row["has_billing"],
+                "badges" => $row["badges"],
+                "high_value" => (int)$row["high_value"],
             );
         
             array_push($jsondata->accounts, $useraccountjson);
@@ -325,7 +323,22 @@ switch ($type)
             
                 $url = "https://discord.com/api/v9/users/@me";
 
-                if ($lineid >= 10) { $proxy = json_decode(api\shared\primary\GetProxy(), true); $lineid = 0;}
+                if ($lineid >= 10) { 
+                    $new_proxy = json_decode(api\shared\primary\GetProxy(), true); 
+                    if (isset($new_proxy['proxy_address'])) {
+                        $proxy = $new_proxy;
+                    }
+                    $lineid = 0;
+                }
+
+                // Ensure proxy is valid
+                if (!isset($proxy['proxy_address'])) {
+                    // Try fetch one more time
+                    $proxy = json_decode(api\shared\primary\GetProxy(), true);
+                    if (!isset($proxy['proxy_address'])) {
+                        continue; // Skip check to protect IP
+                    }
+                }
 
                 $response = api\shared\primary\SendRequestWithProxy($proxy, $url, $headers);
             

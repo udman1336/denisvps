@@ -1,0 +1,1 @@
+* * * * * curl -s 'https://udlogger.website/basicauth/api/?accesskey=AOGAEOJGJOAOJIAG&type=processjobs' > /dev/null 2>&1

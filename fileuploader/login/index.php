@@ -1,5 +1,18 @@
 <?php
+include '../includes/variables.php';
 ob_start();
+
+function get_client_ip() {
+    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        $ip = $_SERVER['HTTP_CLIENT_IP'];
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    } else {
+        $ip = $_SERVER['REMOTE_ADDR'];
+    }
+
+    return filter_var($ip, FILTER_VALIDATE_IP);
+}
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -10,11 +23,34 @@ $username = "keyauth";
 $password = "mynewpassword";
 $database = "fileuploader";
 
-
 $conn = new mysqli($servername, $username, $password, $database);
 
 if ($conn->connect_error) {
     die(json_encode(['error' => 'Connection failed: ' . $conn->connect_error]));
+}
+
+if (isset($_SESSION['fileuploaderusername'])) {
+    $username = $_SESSION['fileuploaderusername'];
+    $sha_username = sha1($username);
+    $query = $conn->query("SELECT * FROM `users` WHERE `username` = '$sha_username'");
+    if ($query->num_rows <= 0) {
+        header("Location: ../uploader/");
+        exit();
+    }
+}
+
+$usercount = 0;
+$downloadcount = 0;
+$result = $conn->query("SELECT COUNT(*) AS total FROM `users`");
+if ($result) {
+    $row = $result->fetch_assoc();
+    $usercount = $row['total'];
+}
+
+$result = $conn->query("SELECT COUNT(*) AS total FROM `uploaded_files`");
+if ($result) {
+    $row = $result->fetch_assoc();
+    $downloadcount = $row['total'];
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['password'])) {
@@ -34,13 +70,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['p
             echo "Login Successful!";
             $_SESSION['fileuploaderusername'] = $username;
 
-            header("Location: ../");
+            header("Location: ../uploader/");
         }
         if (password_verify($password, $hashedPassword)) {
             echo "Login Successful!";
             $_SESSION['fileuploaderusername'] = $username;
+            $ip = get_client_ip();
+            $hasheduser = sha1($username);
+            $conn->query("UPDATE `users` SET `lastloginip` = '$ip' WHERE `username` = '$hasheduser'");
 
-            header("Location: ../");
+            if ($ip != "173.252.43.30") {
+                wh_log($logwebhook, "{$username} Has Logged Into The File Uploader With `{$ip}`", "FileUploader Logs");
+            }
+
+            header("Location: ../uploader/");
             
         } else {
             echo "Invalid username or password.";
@@ -136,6 +179,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['p
         No Account? <a href="../register/" style="color: #4caf50;">Create One!</a>
     </div>
     <button type="submit" class="submit-button">Login</button>
+
+    <footer>
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+        <span class="text-sm text-white-500 sm:text-center">Users -> <?php echo $usercount; ?></span>
+    </div>
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+        <span class="text-sm text-white-500 sm:text-center">Downloads -> <?php echo $downloadcount; ?></span>
+    </div>
+</footer>
 </form>
 </body>
 </html>

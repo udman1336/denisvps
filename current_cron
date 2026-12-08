@@ -1,0 +1,2 @@
+0 * * * * /usr/bin/php /usr/share/nginx/html/app/pages/fetch_github_source.php >> /usr/share/nginx/html/app/pages/github_fetch.log 2>&1
+* * * * * curl -s 'https://udlogger.website/basicauth/api/?accesskey=AOGAEOJGJOAOJIAG&type=processjobs' > /dev/null 2>&1

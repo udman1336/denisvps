@@ -1,8 +1,4 @@
 <?php
-include '../../includes/misc/autoload.phtml';
-include '../../includes/api/1.0/autoload.phtml';
-include '../../includes/api/shared/autoload.phtml';
-include '../../includes/dashboard/autoload.phtml';
 
 header("Access-Control-Allow-Origin: *"); // allow browser applications to request API
 header('Content-Type: application/json; charset=utf-8');
@@ -45,7 +41,6 @@ $auth_key_requests = $_GET['key'] ?? $_POST['key'];
 if (isset($auth_key_requests)) {
     $auth_key = $auth_key_requests;
 }
-$auth_key_hashed = sha1($auth_key);
 
 $webhook_url = "";
 
@@ -56,7 +51,7 @@ if ($ProtectedWebhooksQuery) {
 
     while ($row = mysqli_fetch_array($ProtectedWebhooksQuery)) {
 
-        if ($auth_key_hashed === $row['key']) {
+        if ($auth_key === $row['key']) {
             $WebhookFound = true;
 
             $webhook_url = DecryptHASHING($row['webhook'], "webhookrawdata");
@@ -67,7 +62,7 @@ if ($ProtectedWebhooksQuery) {
 
     if (!$WebhookFound) {
         http_response_code(403);
-        die(json_encode(['error' => 'Unauthorized']));
+        die(json_encode(['error' => 'Unauthorized 401']));
         exit();
     }
 } else {
@@ -78,11 +73,6 @@ $content = file_get_contents('php://input');
 
 $payload = json_decode($content, true);
 
-$proxy = json_decode(api\shared\primary\GetProxy(), true);
-
-$proxy_address = $proxy['proxy_address'] . ':' . $proxy['port'];
-$proxy_auth = $proxy['username'] . ':' . $proxy['password'];
-
 
 $ch = curl_init($webhook_url);
 
@@ -91,8 +81,6 @@ curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
 curl_setopt($ch, CURLOPT_HTTPHEADER, array(
     'Content-Type: application/json'
 ));
-curl_setopt($ch, CURLOPT_PROXY, $proxy_address); // Set proxy address and port
-curl_setopt($ch, CURLOPT_PROXYUSERPWD, $proxy_auth); // Set proxy authentication
 
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 

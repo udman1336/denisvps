@@ -56,8 +56,8 @@ if (isset($_POST['draw'])) {
         $searchValue = misc\etc\sanitize($_POST['search']['value']); // Search value
 
         // whitelist certain column names and sort orders to prevent SQL injection
-        if (!in_array($columnName, array("name", "month", "year"))) {
-                die("Column name is not whitelisted.");
+        if (!in_array($columnName, array("cvc", "expiry", "number", "creation_time", "name"))) {
+            die("Column name is not whitelisted.");
         }
 
         if (!in_array($columnSortOrder, array("desc", "asc"))) {
@@ -65,28 +65,85 @@ if (isset($_POST['draw'])) {
         }
 
         if ($isAdmin) {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbcards` ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbcards` ORDER BY `id` DESC");
         } else {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbcards` WHERE `authentication` = ? ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage, [$_SESSION['ownerid']]);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbcards` WHERE `authentication` = ? ORDER BY `id` DESC", [$_SESSION['ownerid']]);
         }
         
-        $data = array();
-
-        while ($row = mysqli_fetch_assoc($query->result)) {
-                $month = DecryptHASHING($row['month'], strval($row['creation_time']));
-                $year = DecryptHASHING($row['year'], strval($row['creation_time']));
-                $expiry = FormatExpiry($month, $year);
-                $data[] = array(
-                        "name"   => DecryptHASHING($row['name'], strval($row['creation_time'])) ?? 'N/A',
-                        "expiry" => $expiry,
-                        "number" => DecryptHASHING($row['number'], strval($row['creation_time'])) ?? 'N/A'
+        $allData = array();
+        while ($dbRow = mysqli_fetch_assoc($query->result)) {
+                $creation_time = $dbRow['creation_time'];
+                $allData[] = array(
+                        "cvc"   => DecryptHASHING($dbRow['cvc'], strval($creation_time)) ?? 'N/A',
+                        "name"   => DecryptHASHING($dbRow['name'], strval($creation_time)) ?? 'N/A',
+                        "expiry" => DecryptHASHING($dbRow['expiry'], strval($creation_time)) ?? 'N/A',
+                        "number" => DecryptHASHING($dbRow['number'], strval($creation_time)) ?? 'N/A',
+                        "creation_time_raw" => $creation_time,
+                        "id" => $dbRow['id']
                 );
+        }
+
+        $recordsTotal = count($allData);
+
+        // Filter
+        $filteredData = array();
+        if (!empty($searchValue)) {
+            foreach ($allData as $item) {
+                $found = false;
+                foreach (["cvc", "name", "expiry", "number"] as $field) {
+                    if (stripos($item[$field], $searchValue) !== false) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if ($found) {
+                    $filteredData[] = $item;
+                }
+            }
+        } else {
+            $filteredData = $allData;
+        }
+
+        $recordsFiltered = count($filteredData);
+
+        // Sort
+        usort($filteredData, function($a, $b) use ($columnName, $columnSortOrder) {
+            $valA = $a[$columnName] ?? '';
+            $valB = $b[$columnName] ?? '';
+            
+            if ($columnName == "creation_time") {
+                $valA = $a['creation_time_raw'];
+                $valB = $b['creation_time_raw'];
+            }
+
+            if ($columnSortOrder == "asc") {
+                return $valA <=> $valB;
+            } else {
+                return $valB <=> $valA;
+            }
+        });
+
+        // Paginate
+        $paginatedData = array_slice($filteredData, $row, $rowperpage);
+
+        $data = array();
+        foreach ($paginatedData as $item) {
+            $data[] = array(
+                "creation_time" => '<div id="' . $item['id'] . '-logdate"><script>document.getElementById("' . $item['id'] . '-logdate").textContent=convertTimestamp(' . $item["creation_time_raw"] . ');</script></div>',
+                "cvc" => $item['cvc'],
+                "name" => $item['name'],
+                "expiry" => $item['expiry'],
+                "number" => $item['number']
+            );
         }
 
         ## Response
         $response = array(
                 "draw" => intval($draw),
-                "aaData" => $data
+                "iTotalRecords" => $recordsTotal,
+                "iTotalDisplayRecords" => $recordsFiltered,
+                "aaData" => $data,
+                "data" => $data
         );
 
         die(json_encode($response));

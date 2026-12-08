@@ -151,7 +151,7 @@ if (isset($_POST['savefile'])) {
     $fn = basename($url);
     $fs = misc\etc\formatBytes($filesize);
 
-    if(strlen($fn) > 49) {
+    if(strlen($fn) > 199) {
         dashboard\primary\error("File name is too large! Rename it to have a shorter name.");
         echo "<meta http-equiv='Refresh' Content='2;'>";
         return;

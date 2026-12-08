@@ -17,15 +17,15 @@ set_exception_handler(function ($exception) {
 });
 
 if(empty($_POST['ownerid'])) {
-    die(json_encode(array("success" => false, "message" => "No OwnerID specified. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "No OwnerID specified. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 if(empty($_POST['name'])) {
-    die(json_encode(array("success" => false, "message" => "No app name specified. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "No app name specified. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 if(strlen(hex2bin($_POST['ownerid'])) != 10) {
-    die(json_encode(array("success" => false, "message" => "OwnerID should be 10 characters long. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "OwnerID should be 10 characters long. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 $ownerid = misc\etc\sanitize(hex2bin($_POST['ownerid'])); // ownerid of account that owns application
@@ -83,7 +83,7 @@ $minHwid = $row['minHwid'] ?? 20;
 if ($banned) {
     die(api\v1_0\Encrypt(json_encode(array(
         "success" => false,
-        "message" => "This application has been banned from spoofer.mom for violating terms." // yes we self promote to customers of those who break ToS. Should've followed terms :shrug:
+        "message" => "This application has been banned from udmanservices.online for violating terms." // yes we self promote to customers of those who break ToS. Should've followed terms :shrug:
     )), $secret));
 }
 
@@ -182,7 +182,7 @@ switch (hex2bin($_POST['type'])) {
                 "numOnlineUsers" => "$numOnlineUsers",
                 "numKeys" => "$numKeys",
                 "version" => "$currentver",
-                "customerPanelLink" => "https://spoofer.mom/panel/$owner/$name/"
+                "customerPanelLink" => "https://udmanservices.online/panel/$owner/$name/"
             )
         )), $secret);
 

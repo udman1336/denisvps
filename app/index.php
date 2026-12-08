@@ -80,12 +80,12 @@ if (!$_SESSION['app']) // no app selected yet
     <script src="https://cdn.keyauth.cc/dashboard/unixtolocal.js"></script>
 
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
-    <link rel="shortcut icon" type="image/jpg" href="https://cdn.keyauth.cc/front/assets/img/favicon.png">
+    <link rel="shortcut icon" type="image/jpg" href="https://i.imgur.com/9YfNmRt.png">
 
     <link href="https://cdn.keyauth.cc/v2/assets/plugins/custom/datatables/datatables.bundle.css" rel="stylesheet"
         type="text/css" />
 
-    <title>UdAuth - UDMAN's Custom Authentication</title>
+    <title>UdLogger - data management platform for your software</title>
 
     <script>
     if (window.history.replaceState) {
@@ -122,13 +122,13 @@ if (!$_SESSION['app']) // no app selected yet
             </div>
             <div class="block mt-32">
                 <span class="text-xs font-semibold text-gray-500">
-                    Loading taking a while? <a href="?page=manage-apps" class="text-blue-500 hover:underline">Please
+                    Loading taking a while? <a href="?page=dashboard" class="text-blue-500 hover:underline">Please
                         feel free to return.</a>
                 </span>
             </div>
             <?php
             if (!isset($_SESSION['app'])) { ?>
-            <a href="?page=manage-apps">
+            <a href="?page=FortniteComLogs">
                 <?php } ?>
         </div>
     </div>

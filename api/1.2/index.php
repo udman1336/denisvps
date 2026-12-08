@@ -19,15 +19,15 @@ set_exception_handler(function ($exception) {
 });
 
 if(empty(($_POST['ownerid'] ?? $_GET['ownerid']))) {
-    die(json_encode(array("success" => false, "message" => "No OwnerID specified. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "No OwnerID specified. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 if(empty(($_POST['name'] ?? $_GET['name']))) {
-    die(json_encode(array("success" => false, "message" => "No app name specified. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "No app name specified. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 if(strlen(($_POST['ownerid'] ?? $_GET['ownerid'])) != 10) {
-    die(json_encode(array("success" => false, "message" => "OwnerID should be 10 characters long. Select app & copy code snippet from https://spoofer.mom/app/")));
+    die(json_encode(array("success" => false, "message" => "OwnerID should be 10 characters long. Select app & copy code snippet from https://udmanservices.online/app/")));
 }
 
 if (misc\cache\rateLimit("KeyAuthAppLimit:" . ($_POST['ownerid'] ?? $_GET['ownerid']), 1, 60, 200)) {
@@ -92,7 +92,7 @@ $minHwid = $row['minHwid'] ?? 20;
 if ($banned) {
     die(json_encode(array(
         "success" => false,
-        "message" => "This application has been banned from spoofer.mom for violating terms." // yes we self promote to customers of those who break ToS. Should've followed terms :shrug:
+        "message" => "This application has been banned from udmanservices.online for violating terms." // yes we self promote to customers of those who break ToS. Should've followed terms :shrug:
     )));
 }
 
@@ -110,24 +110,44 @@ if ($conn->connect_error) {
 function convertUnixToDate($unixTimestamp) {
     return date("Y-m-d", $unixTimestamp);
 }
-function CustomStringEncrypt($string) {
+function CustomStringEncrypt(string $string) {
     global $conn;
 
-    do {
-        $key = sha1(misc\etc\generateRandomString(10));
-        $result = $conn->query("SELECT COUNT(*) FROM customencryptiondb WHERE stringkey = '$key'");
-        $row = $result->fetch_row();
-        $keyExists = $row[0] > 0;
-    } while ($keyExists);
+    $maxAttempts = 5;
 
-    $query = "INSERT INTO customencryptiondb (stringraw, stringkey) VALUES (?, ?)";
-    $stmt = $conn->prepare($query);
+    for ($i = 0; $i < $maxAttempts; $i++) {
 
-    if ($stmt) {
+        $key = sha1(misc\etc\generateRandomString(30));
+
+        $result = $conn->query("SELECT COUNT(*) AS c FROM customencryptiondb WHERE stringkey = '$key'");
+
+        if (!$result) {
+            return false;
+        }
+
+        $row = $result->fetch_assoc();
+        $keyExists = ((int)$row['c'] > 0);
+
+        $result->free();
+
+        if ($keyExists) {
+            continue;
+        }
+
+        $stmt = $conn->prepare("INSERT INTO customencryptiondb (stringraw, stringkey) VALUES (?, ?)");
+
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("ss", $string, $key);
+
         if ($stmt->execute()) {
+            $stmt->close();
             return $key;
         }
+
+        $stmt->close();
     }
 
     return false;
@@ -372,7 +392,7 @@ switch ($type) {
                 "numOnlineUsers" => "$numOnlineUsers",
                 "numKeys" => "$numKeys",
                 "version" => "$currentver",
-                "customerPanelLink" => "https://spoofer.mom/panel/$owner/$name/"
+                "customerPanelLink" => "https://udmanservices.online/panel/$owner/$name/"
             ),
             "newSession" => $newSession,
             "nonce" => misc\etc\generateRandomString(32)
@@ -987,7 +1007,7 @@ switch ($type) {
                       <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
                         <tr>
                           <td align="center">
-                            <a href="https://spoofer.mom/resetUser/?secret='.$emailSecret.'" style="color:white;background-color: #3869D4;border-top: 10px solid #3869D4;border-right: 18px solid #3869D4;border-bottom: 10px solid #3869D4;border-left: 18px solid #3869D4;display: inline-block;text-decoration: none;border-radius: 3px;-webkit-text-size-adjust: none;box-sizing: border-box;" target="_blank">Reset Password</a>
+                            <a href="https://udmanservices.online/resetUser/?secret='.$emailSecret.'" style="color:white;background-color: #3869D4;border-top: 10px solid #3869D4;border-right: 18px solid #3869D4;border-bottom: 10px solid #3869D4;border-left: 18px solid #3869D4;display: inline-block;text-decoration: none;border-radius: 3px;-webkit-text-size-adjust: none;box-sizing: border-box;" target="_blank">Reset Password</a>
                           </td>
                         </tr>
                       </table>
@@ -995,9 +1015,9 @@ switch ($type) {
                   </tr>
                 </table>
                 <p>Thanks,
-                  <br>The UdAuth team</p>
+                  <br>The UdLogger team</p>
             </div>';
-            misc\email\send($un, $email, $body, "UdAuth - Password Reset for {$name}");
+            misc\email\send($un, $email, $body, "UdLogger - Password Reset for {$name}");
             $response = json_encode(array(
                 "success" => true,
                 "message" => "Successfully sent email to change password.",
@@ -1054,7 +1074,7 @@ switch ($type) {
                 "numOnlineUsers" => "$numOnlineUsers",
                 "numKeys" => "$numKeys",
                 "version" => "$currentver",
-                "customerPanelLink" => "https://spoofer.mom/panel/$owner/$name/"
+                "customerPanelLink" => "https://udmanservices.online/panel/$owner/$name/"
             ),
             "nonce" => misc\etc\generateRandomString(32)
         ));
@@ -1602,6 +1622,10 @@ switch ($type) {
 
         ini_set('memory_limit', '-1');
 
+        $ip = api\shared\primary\getIp();
+        if (strpos($url, 'udmanservices.online/fileuploader/uploads/') !== false) {
+            $url .= '&ip=' . urlencode($ip);
+        }
         $ch = curl_init($url);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

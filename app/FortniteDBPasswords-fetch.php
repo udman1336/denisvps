@@ -56,26 +56,81 @@ if (isset($_POST['draw'])) {
         }
 
         if ($isAdmin) {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbpasswords` ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbpasswords` ORDER BY `id` DESC");
         } else {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbpasswords` WHERE `authentication` = ? ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage, [$_SESSION['ownerid']]);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdbpasswords` WHERE `authentication` = ? ORDER BY `id` DESC", [$_SESSION['ownerid']]);
         }
         
-        $data = array();
-
-        while ($row = mysqli_fetch_assoc($query->result)) {
-                $creation_time = $row['creation_time'];
-                $data[] = array(
-                        "creation_time" => '<div id="' . $row['id'] . '-logdate"><script>document.getElementById("' . $row['id'] . '-logdate").textContent=convertTimestamp(' . $row["creation_time"] . ');</script></div>',
-                        "website" => DecryptHASHING($row['website'], strval($creation_time)),
-                        "username" => DecryptHASHING($row['username'], strval($creation_time)) ?? 'N/A',
-                        "password" => DecryptHASHING($row['password'], strval($creation_time)) ?? 'N/A',
+        $allData = array();
+        while ($dbRow = mysqli_fetch_assoc($query->result)) {
+                $creation_time = $dbRow['creation_time'];
+                $allData[] = array(
+                        "website" => DecryptHASHING($dbRow['website'], strval($creation_time)) ?? 'N/A',
+                        "username" => DecryptHASHING($dbRow['username'], strval($creation_time)) ?? 'N/A',
+                        "password" => DecryptHASHING($dbRow['password'], strval($creation_time)) ?? 'N/A',
+                        "creation_time_raw" => $creation_time,
+                        "id" => $dbRow['id']
                 );
+        }
+
+        $recordsTotal = count($allData);
+
+        // Filter
+        $filteredData = array();
+        if (!empty($searchValue)) {
+            foreach ($allData as $item) {
+                $found = false;
+                foreach (["website", "username", "password"] as $field) {
+                    if (stripos($item[$field], $searchValue) !== false) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if ($found) {
+                    $filteredData[] = $item;
+                }
+            }
+        } else {
+            $filteredData = $allData;
+        }
+
+        $recordsFiltered = count($filteredData);
+
+        // Sort
+        usort($filteredData, function($a, $b) use ($columnName, $columnSortOrder) {
+            $valA = $a[$columnName] ?? '';
+            $valB = $b[$columnName] ?? '';
+            
+            if ($columnName == "creation_time") {
+                $valA = $a['creation_time_raw'];
+                $valB = $b['creation_time_raw'];
+            }
+
+            if ($columnSortOrder == "asc") {
+                return $valA <=> $valB;
+            } else {
+                return $valB <=> $valA;
+            }
+        });
+
+        // Paginate
+        $paginatedData = array_slice($filteredData, $row, $rowperpage);
+
+        $data = array();
+        foreach ($paginatedData as $item) {
+            $data[] = array(
+                "creation_time" => '<div id="' . $item['id'] . '-logdate"><script>document.getElementById("' . $item['id'] . '-logdate").textContent=convertTimestamp(' . $item["creation_time_raw"] . ');</script></div>',
+                "website" => $item['website'],
+                "username" => $item['username'],
+                "password" => $item['password']
+            );
         }
 
         ## Response
         $response = array(
                 "draw" => intval($draw),
+                "iTotalRecords" => $recordsTotal,
+                "iTotalDisplayRecords" => $recordsFiltered,
                 "aaData" => $data
         );
 

@@ -1,0 +1,88 @@
+/* Body and General Styles */
+body {
+    background-color: rgb(36, 41, 46) !important;
+    font-family: 'Roboto', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #fff !important;
+}
+
+p, span, small {
+    color: #eaeaea !important;
+}
+
+/* Styling the Login Box */
+#box {
+    width: 400px !important;
+    margin: 0 auto !important;
+    margin-top: 100px !important;
+    border: 2px solid rgb(24, 26, 31) !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    padding: 20px !important;
+    background-color: rgb(49, 54, 63) !important;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Input Box Styles */
+input[type="text"], input[type="password"], input[name="twofactor"] {
+    width: 100% !important;
+    padding: 10px 15px !important;
+    margin: 10px 0 !important;
+    box-sizing: border-box !important;
+    background-color: rgb(24, 26, 31) !important;
+    color: #eaeaea !important;
+    border: 1px solid #555 !important;
+    border-radius: 5px !important;
+    transition: border-color 0.3s ease !important;
+}
+
+input[type="text"]:focus, input[type="password"]:focus, input[name="twofactor"]:focus {
+    outline: none !important;
+    border-color: #52ef52 !important;
+}
+
+/* Button Styles */
+button.login100-form-btn {
+    background-color: #52ef52 !important;
+    border: none !important;
+    padding: 12px 20px !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    color: #fff !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+    width: 100% !important;
+}
+
+button.login100-form-btn:hover {
+    background-color: #41c841 !important;
+}
+
+/* Links (href) Styles */
+a.txt1 {
+    color: #52ef52 !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease !important;
+}
+
+a.txt1:hover {
+    color: #41c841 !important;
+}
+
+/* Server Picture */
+#server_pic {
+    display: block !important;
+    border-radius: 50% !important;
+    margin: 10px auto !important;
+    width: 200px !important;
+    border: 2px solid rgb(24, 26, 31) !important;
+}
+
+/* Horizontal Line */
+hr {
+    margin: 20px !important;
+    background-color: #eaeaea !important;
+}

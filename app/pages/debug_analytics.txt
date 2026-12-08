@@ -1,0 +1,7 @@
+[2025-12-21 23:38:19] Request type: map
+[2025-12-21 23:38:19] Session ID: 
+[2025-12-21 23:38:19] Session Username: NOT SET
+[2025-12-21 23:38:19] Session OwnerID: NOT SET
+[2025-12-21 23:38:19] Is Admin: NO
+[2025-12-21 23:38:19] Owner ID used: ''
+[2025-12-21 23:38:19] Map Query Rows: 0

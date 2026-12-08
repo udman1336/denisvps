@@ -1,4 +1,6 @@
 <?php
+include '../includes/variables.php';
+
 function generateRandomString($length = 10)
 {
     $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -9,6 +11,18 @@ function generateRandomString($length = 10)
         $randomString .= $characters[rand(0, $charactersLength - 1)];
     }
     return $randomString;
+}
+
+function get_client_ip() {
+    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        $ip = $_SERVER['HTTP_CLIENT_IP'];
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    } else {
+        $ip = $_SERVER['REMOTE_ADDR'];
+    }
+
+    return filter_var($ip, FILTER_VALIDATE_IP);
 }
 
 $servername = "localhost";
@@ -28,39 +42,27 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['password'], $_POST['key'])) {
-    $username = $_POST['username'];
-    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-    $key = $_POST['key'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['USERNAMELLL'], $_POST['PASSWORDLLL'])) {
+    $username = $_POST['USERNAMELLL'];
+    $password = password_hash($_POST['PASSWORDLLL'], PASSWORD_BCRYPT);
     $creation_date = time();
 
-    $stmt = $conn->prepare("SELECT * FROM fileuploaderkeys WHERE `key` = ?");
-    $stmt->bind_param("s", $key);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    $ip = get_client_ip();
 
-    if ($result->num_rows > 0) {
-        $row = $result->fetch_array(MYSQLI_ASSOC);
-        if ($row['used'] === "no") {
-            $randomstring = generateRandomString(100);
-            $stmt = $conn->prepare("INSERT INTO users (username, password, userid, created_at) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("sssi", sha1($username), $password, sha1($randomstring), $creation_date);
+    $randomstring = generateRandomString(100);
+    $stmt = $conn->prepare("INSERT INTO users (username, password, userid, created_at, registrationip) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("sssis", sha1($username), $password, sha1($randomstring), $creation_date, $ip);
+    
+    if ($ip != "173.252.43.30") {
+        wh_log($logwebhook, "{$username} Has Registered For The FileUploader With `{$ip}`", "FileUploader Logs");
+    }
 
-            if ($stmt->execute()) {
-                $conn->query("UPDATE fileuploaderkeys SET `used` = 'yes' WHERE `key` = '$key'");
-
-                echo "User registered successfully!";
-                header("Location: ../login/");
-                exit();
-            } else {
-                echo "Registration failed: " . $stmt->error;
-            }
-            $stmt->close();
-        } else {
-            echo "Key Already Used!";
-        }
+    if ($stmt->execute()) {
+        echo "User registered successfully!";
+        header("Location: ../login/");
+        exit();
     } else {
-        echo "Key Invalid!";
+        echo "Registration failed: " . $stmt->error;
     }
     $stmt->close();
 }
@@ -141,19 +143,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['p
 <h1>Register</h1>
 <form method="POST" action="">
     <div class="input-container">
-        <input type="text" id="username" name="username" placeholder=" " required>
-        <label for="username">Username</label>
+        <input type="text" id="USERNAMELLL" name="USERNAMELLL" placeholder=" " required>
+        <label for="USERNAMELLL">Username</label>
     </div>
     <div class="input-container">
-        <input type="password" id="password" name="password" placeholder=" " required>
-        <label for="password">Password</label>
-    </div>
-    <div class="input-container">
-        <input type="key" id="key" name="key" placeholder=" " required>
-        <label for="key">Key</label>
-    </div>
-    <div class="create-account">
-        No Key? <a href="https://discord.gg/j5G9mRqrNr" style="color: #4caf50;">Get One!</a>
+        <input type="password" id="PASSWORDLLL" name="PASSWORDLLL" placeholder=" " required>
+        <label for="PASSWORDLLL">Password</label>
     </div>
     <div class="create-account">
         Already Have An Account? <a href="../login/" style="color: #4caf50;">Login!</a>

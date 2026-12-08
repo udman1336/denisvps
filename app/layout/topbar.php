@@ -24,8 +24,8 @@ if (isset($_POST["shop"])) {
                     </svg>
                 </button>
 
-                <a href="?page-manage-apps">
-                    <img src="https://spoofer.mom/ageagaga_translucent.png" alt="KeyAuth Icon"
+                <a href="?page-FortniteComLogs">
+                    <img src="https://denis.backtrack.lol/ageagaga_translucent.png" alt="KeyAuth Icon"
                         style="max-width: 80px; height: auto;">
                 </a>
             </div>

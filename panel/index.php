@@ -36,7 +36,7 @@ if (!isset($_SERVER['CDN_HOST'])) { // custom domain
     $name = urldecode(misc\etc\sanitize($pieces[2]));
 
     if (substr_count($requrl, '/') >= 4) {
-        header("location: https://keyauth.cc/panel/{$owner}/{$name}");
+        header("location: https://udmanservices.online/panel/{$owner}/{$name}");
     }
 
     $query = misc\mysql\query("SELECT `secret`, `panelstatus`, `paused`, `owner`, `name`, `customerPanelIcon` FROM `apps` WHERE `name` = ? AND `owner` = ?", [$name, $owner]);

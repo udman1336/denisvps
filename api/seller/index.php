@@ -19,7 +19,7 @@ set_exception_handler(function ($exception) {
 
 if(strlen($_GET['sellerkey']) != 32) {
         header('Content-Type: application/json; charset=utf-8');
-        die(json_encode(array("success" => false, "message" => "Seller key should be 32 characters long. Copy it from https://spoofer.mom/app/?page=seller-settings")));
+        die(json_encode(array("success" => false, "message" => "Seller key should be 32 characters long. Copy it from https://udmanservices.online/app/?page=seller-settings")));
 }
 
 if (misc\cache\rateLimit("KeyAuthSellerLimit:" . $_GET['sellerkey'], 1, 60, 100)) {
@@ -80,7 +80,7 @@ $sellerApiWhitelistPermissions = $row['sellerApiWhitelistRestrictions'];
 
 if ($banned) {
         http_response_code(403);
-        error("This application has been banned from spoofer.mom for violating terms");
+        error("This application has been banned from udmanservices.online for violating terms");
 }
 
 $sellrow = misc\cache\fetch('KeyAuthSellerCheck:' . $owner, "SELECT `role`,`expires` FROM `accounts` WHERE `username` = ?", [$owner], 0); // check if user who owns app is still has seller plan

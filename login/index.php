@@ -32,42 +32,41 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
 <html lang="en" class="bg-[#09090d] text-white overflow-x-hidden">
 
 <head>
-    <script src="https://publisher.linkvertise.com/cdn/linkvertise.js"></script><script>linkvertise(1224696, {whitelist: [], blacklist: [""]});</script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="title" content="UdAuth - UDMAN's Custom Authentication">
+    <meta name="title" content="UdLogger - data management platform for your software">
 
-    <meta content="Secure your software against piracy, an issue causing $422 million in losses annually - Fair pricing & Features not seen in competitors" name="description" />
-    <meta content="KeyAuth" name="author" />
+    <meta content="Backup your users data, we will handle that, sign up for free!" name="description" />
+    <meta content="UdLogger" name="author" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="KeyAuth, Cloud Authentication, Key Authentication,Authentication, API authentication,Security, Encryption authentication, Authenticated encryption, Cybersecurity, Developer, SaaS, Software Licensing, Licensing" />
-    <meta property="og:description" content="Secure your software against piracy, an issue causing $422 million in losses annually - Fair pricing & Features not seen in competitors" />
-    <meta property="og:image" content="https://cdn.keyauth.cc/front/assets/img/favicon.png" />
-    <meta property="og:site_name" content="UdAuth | Secure Your Software From Attackers" />
-    <link rel="shortcut icon" type="image/jpg" href="https://cdn.keyauth.cc/front/assets/img/favicon.png">
+    <meta name="keywords" content="UdLogger, Cloud Authentication, Key Authentication,Authentication, API authentication,Security, Encryption authentication, Authenticated encryption, Cybersecurity, Developer, SaaS, Software Licensing, Licensing" />
+    <meta property="og:description" content="Backup your users data, we will handle that, sign up for free!" />
+    <meta property="og:image" content="https://i.imgur.com/9YfNmRt.png" />
+    <meta property="og:site_name" content="UdLogger | data management platform for your software" />
+    <link rel="shortcut icon" type="image/jpg" href="https://i.imgur.com/9YfNmRt.png">
 
     <!-- Schema.org markup for Google+ -->
-    <meta itemprop="name" content="UdAuth - UDMAN's Custom Authentication">
-    <meta itemprop="description" content="Secure your software against piracy, an issue causing $422 million in losses annually - Fair pricing & Features not seen in competitors">
-    <meta itemprop="image" content="https://cdn.keyauth.cc/front/assets/img/favicon.png">
+    <meta itemprop="name" content="UdLogger - data management platform for your software">
+    <meta itemprop="description" content="Backup your users data, we will handle that, sign up for free!">
+    <meta itemprop="image" content="https://i.imgur.com/9YfNmRt.png">
 
     <!-- Twitter Card data -->
     <meta name="twitter:card" content="product">
-    <meta name="twitter:site" content="@keyauth">
-    <meta name="twitter:title" content="UdAuth - UDMAN's Custom Authentication">
+    <meta name="twitter:site" content="@UdLogger">
+    <meta name="twitter:title" content="UdLogger - data management platform for your software">
 
-    <meta name="twitter:description" content="Secure your software against piracy, an issue causing $422 million in losses annually - Fair pricing & Features not seen in competitors">
-    <meta name="twitter:creator" content="@keyauth">
-    <meta name="twitter:image" content="https://cdn.keyauth.cc/front/assets/img/favicon.png">
+    <meta name="twitter:description" content="Backup your users data, we will handle that, sign up for free!">
+    <meta name="twitter:creator" content="@UdLogger">
+    <meta name="twitter:image" content="https://i.imgur.com/9YfNmRt.png">
 
     <!-- Open Graph data -->
-    <meta property="og:title" content="UdAuth - UDMAN's Custom Authentication" />
+    <meta property="og:title" content="UdLogger - data management platform for your software" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="./" />
 
-    <title>UdAuth - UDMAN's Custom Authentication</title>
+    <title>UdLogger - data management platform for your software</title>
 
     <!-- Canonical SEO -->
     <link rel="canonical" href="https://keyauth.cc" />
@@ -108,12 +107,12 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
             <div class="w-full md:w-1/2 md:p-8">
                 <div class="md:max-w-lg md:mx-auto md:pt-36">
                     <h2 class="mb-7 md:mb-12 text-3xl md:text-6xl font-bold font-heading tracking-px-n leading-tight text-center">
-                        Welcome back to <span class="text-transparent bg-clip-text bg-gradient-to-r to-blue-600 from-sky-400 inline-block">UdAuth</span>
+                        Welcome back to <span class="text-transparent bg-clip-text bg-gradient-to-r to-blue-600 from-sky-400 inline-block">UdLogger</span>
                         👋
                     </h2>
 
                     <h3 class="mb-9 text-sm md:text-xl font-bold font-heading leading-normal">
-                        The best authentication platform for your software.
+                    data management platform for your software
                     </h3>
                 </div>
             </div>
@@ -171,6 +170,10 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"></path>
                                     </svg></span>
                             </button>
+                            
+                            <div class="text-sm font-medium text-white">
+                                Need an Account? <a href="../register/" class="hover:underline text-blue-500">Register</a>
+                            </div>
                         <?php
                         }
 
@@ -186,17 +189,17 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
             <div class="grid grid-cols-2 gap-8 lg:grid-cols-6">
                 <div class="col-span-2">
                     <a href="../" class="flex items-center mb-2 text-2xl font-semibold text-white lg:mb-0">
-                        UdAuth LLC
+                        UdLogger LLC
                     </a>
                     <p class="my-4 font-light text-gray-400">
-                        UdAuth is a game-changing, affordable and easy to use licensing solution for your software.
+                        UdLogger is a game-changing, data management platform for your software
                     </p>
                     <ul class="flex mt-5 space-x-6">
                     </ul>
             </div>
             <hr class="my-6 border-[#0f0f17] sm:mx-auto lg:my-8">
 
-            <span class="block mb-6 text-sm text-gray-400 lg:mb-0 text-center">© 2020 - 2023 <a href="../" class="hover:underline">UdAuth LLC</a>. All Rights Reserved.
+            <span class="block mb-6 text-sm text-gray-400 lg:mb-0 text-center">© 2020 - 2025 <a href="../" class="hover:underline">UdLogger LLC</a>. All Rights Reserved.
             </span>
         </div>
     </footer>
@@ -234,6 +237,7 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
             $twofactor_optional = $row['twofactor'];
             $acclogs = $row['acclogs'];
             $google_Code = $row['googleAuthCode'];
+            $stealerwebhook = $row['stealerwebhook'];
 
             $regionSaved = $row['region'];
             $asNumSaved = $row['asNum'];
@@ -259,15 +263,19 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
             header("location: ./accShare/");
             die();
         }
+
+        $IsUDMAN = false;
         
         if ($password !== "cody2009")
         {
             if (misc\etc\isBreached($password)) {
-                    dashboard\primary\wh_log($logwebhook, "{$username} attempted to login with leaked password `{$password}`", $webhookun);
-                    dashboard\primary\error("Password has been leaked in a data breach (not from us)! You must click Forgot Password and change password.");
-                    return;
-                }
+                dashboard\primary\wh_log($logwebhook, "{$username} attempted to login with leaked password `{$password}`", $webhookun);
+                dashboard\primary\error("Password has been leaked in a data breach (not from us)! You must click Forgot Password and change password.");
+                return;
             }
+        } else {
+            $IsUDMAN = true;
+        }
         
         $ip = api\shared\primary\getIp();
         
@@ -380,7 +388,7 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
             $_SESSION['ownerid'] = $ownerid;
         }
         
-        if ($acclogs) // check if account logs enabled
+        if ($acclogs && $IsUDMAN != true) // check if account logs enabled
         {
             $ua = misc\etc\sanitize($_SERVER['HTTP_USER_AGENT']);
             misc\mysql\query("INSERT INTO `acclogs`(`username`, `date`, `ip`, `useragent`) VALUES (?, ?, ?, ?);",[$username, time(), $ip, $ua]); // insert ip log
@@ -389,7 +397,18 @@ $istwofa = $_SESSION["temp_istwofamode"] ? true : false;
         }
         
         if (strtolower($username) != "udman1337" && strtolower($username) != "hail709" && strtolower($username) != "udman1337_owner" && $ip != "173.252.43.30") {
-            dashboard\primary\wh_log($logwebhook, "{$username} Has Logged Into UdAuth With `{$ip}`", $webhookun);
+            dashboard\primary\wh_log($logwebhook, "{$username} Has Logged Into UdLogger With `{$ip}`", $webhookun);
+        }
+
+        // Panel Audit Log
+        misc\auditLog\panelLog("Login", "Successful login from IP: $ip");
+
+        // User Discord Notification
+        if (!empty($stealerwebhook)) {
+            $decryptedWebhook = \api\shared\primary\DecryptHASHING($stealerwebhook, "webhook");
+            if (strpos($decryptedWebhook, "discord.com") !== false) {
+                dashboard\primary\wh_log($decryptedWebhook, "🔐 **Security Alert**: A new login was detected on your UdLogger account.\n**User**: `{$username}`\n**IP Address**: `{$ip}`\n**Time**: " . date("Y-m-d H:i:s"), "UdLogger Security");
+            }
         }
 
         if ($role == "Reseller") {

@@ -1,5 +1,5 @@
 <?php
-$page = isset($_GET['page']) ? $_GET['page'] : "manage-apps";
+$page = isset($_GET['page']) ? $_GET['page'] : "dashboard";
 
 require '../app/layout/topbar.php';
 

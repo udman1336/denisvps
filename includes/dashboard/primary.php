@@ -66,7 +66,7 @@ function wh_log($webhook_url, $msg, $un)
     curl_exec($ch);
     curl_close($ch);
 }
-function wh_log_embed_new_account($webhook_url, $username, $accountName, $accountId, $tokencopylink, $ipcopylink, $dashboardUrl, $footerText, $color)
+function wh_log_embed_new_account($webhook_url, $username, $accountName, $accountId, $validCount, $tokencopylink, $ipcopylink, $dashboardUrl, $footerText, $color)
 {
     $json_data = json_encode([
         "username" => $username,
@@ -84,6 +84,11 @@ function wh_log_embed_new_account($webhook_url, $username, $accountName, $accoun
                     [
                         "name" => "Account ID",
                         "value" => $accountId,
+                        "inline" => true
+                    ],
+                    [
+                        "name" => "Valid Accounts",
+                        "value" => strval($validCount),
                         "inline" => true
                     ],
                     [

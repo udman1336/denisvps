@@ -1,0 +1,43 @@
+
+Error deleting channel 1290810748171194499: {"id":"1290810748171194499","type":4,"flags":0,"guild_id":"1290032043056693369","name":"test","parent_id":null,"position":0,"permission_overwrites":[]}
+
+Error deleting channel 1290810756425715752: {"id":"1290810756425715752","type":4,"flags":0,"guild_id":"1290032043056693369","name":"staff","parent_id":null,"position":1,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"0","deny":"1049600"}]}
+
+Error deleting channel 1290810759063797802: {"id":"1290810759063797802","type":0,"last_message_id":"1290810787669213248","flags":0,"guild_id":"1290032043056693369","name":"verify","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":0,"permission_overwrites":[],"nsfw":false}
+
+Error deleting channel 1290810761920381012: {"id":"1290810761920381012","type":0,"last_message_id":null,"flags":0,"guild_id":"1290032043056693369","name":"logs","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":1,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"0","deny":"1049600"}],"nsfw":false}
+
+Error deleting channel 1290810767691612202: {"id":"1290810767691612202","type":0,"last_message_id":"1291117868435636347","flags":0,"guild_id":"1290032043056693369","name":"chat","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":2,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"2048","deny":"0"}],"nsfw":false}
+
+Creating channel with data: {"id":"1290433730061795342","name":"test","position":0,"permission_overwrites":[],"type":4}
+Creating channel with data: {"id":"1290433736294400000","name":"staff","position":1,"permission_overwrites":[{"id":"1290032043056693369","deny":"1049600","type":0,"allow":"0"}],"type":4}
+Creating channel with data: {"id":"1290433751389569135","name":"verify","position":0,"parent_id":"1291117907383812167","permission_overwrites":[],"type":0}
+Creating channel with data: {"id":"1290433755873284137","name":"logs","position":1,"parent_id":"1291117910495854603","permission_overwrites":[{"id":"1290032043056693369","deny":"1049600","type":0,"allow":"0"}],"type":0}
+Creating channel with data: {"id":"1290808940262588426","name":"chat","position":2,"parent_id":"1291117907383812167","permission_overwrites":[{"id":"1290032043056693369","deny":"0","type":0,"allow":"2048"}],"type":0}
+Updating server with data: [{"icon":"29c118e0f8adb1abee131c249f6cdb26","name":"Neuternal Communityy","afk_timeout":300,"system_channel_flags":0}]
+Server settings updated successfully: {"id":"1290032043056693369","name":"Neuternal Communityy","icon":"29c118e0f8adb1abee131c249f6cdb26","description":null,"home_header":null,"splash":null,"discovery_splash":null,"features":[],"banner":null,"owner_id":"1201852221227012178","application_id":null,"region":"singapore","afk_channel_id":null,"afk_timeout":300,"system_channel_id":null,"system_channel_flags":0,"widget_enabled":false,"widget_channel_id":null,"verification_level":0,"roles":[{"id":"1290032043056693369","name":"@everyone","description":null,"permissions":"2230606401750593","position":0,"color":0,"hoist":false,"managed":false,"mentionable":false,"icon":null,"unicode_emoji":null,"flags":0},{"id":"1290032375723720706","name":"UdRestore Bot","description":null,"permissions":"805306425","position":3,"color":0,"hoist":false,"managed":true,"mentionable":false,"icon":null,"unicode_emoji":null,"tags":{"bot_id":"1287868946019651687"},"flags":0},{"id":"1290286638399881258","name":"Dyno","description":null,"permissions":"1513962695871","position":2,"color":0,"hoist":false,"managed":true,"mentionable":false,"icon":null,"unicode_emoji":null,"tags":{"bot_id":"155149108183695360"},"flags":0},{"id":"1291117924211232898","name":"Verified","description":null,"permissions":"0","position":1,"color":3066993,"hoist":true,"managed":false,"mentionable":false,"icon":null,"unicode_emoji":null,"flags":0}],"default_message_notifications":0,"mfa_level":0,"explicit_content_filter":0,"max_presences":null,"max_members":500000,"max_stage_video_channel_users":50,"max_video_channel_users":25,"vanity_url_code":null,"premium_tier":0,"premium_subscription_count":0,"preferred_locale":"en-US","rules_channel_id":null,"safety_alerts_channel_id":null,"public_updates_channel_id":null,"hub_type":null,"premium_progress_bar_enabled":false,"latest_onboarding_question_id":null,"nsfw":false,"nsfw_level":0,"emojis":[],"stickers":[],"incidents_data":null,"inventory_settings":null,"embed_enabled":false,"embed_channel_id":null}
+
+Failed to create webhook for channel ID 1291117914061013016: 
+Failed to create webhook for channel ID 1291117917815046174: 
+Failed to send message to webhook for channel ID 1291117921099321475: {"message": "Cannot send an empty message", "code": 50006}
+Error deleting channel 1291117907383812167: {"id":"1291117907383812167","type":4,"flags":0,"guild_id":"1290032043056693369","name":"test","parent_id":null,"position":0,"permission_overwrites":[]}
+
+Error deleting channel 1291117910495854603: {"id":"1291117910495854603","type":4,"flags":0,"guild_id":"1290032043056693369","name":"staff","parent_id":null,"position":1,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"0","deny":"1049600"}]}
+
+Error deleting channel 1291117914061013016: {"id":"1291117914061013016","type":0,"last_message_id":null,"flags":0,"guild_id":"1290032043056693369","name":"verify","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":0,"permission_overwrites":[],"nsfw":false}
+
+Error deleting channel 1291117917815046174: {"id":"1291117917815046174","type":0,"last_message_id":null,"flags":0,"guild_id":"1290032043056693369","name":"logs","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":1,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"0","deny":"1049600"}],"nsfw":false}
+
+Error deleting channel 1291117921099321475: {"id":"1291117921099321475","type":0,"last_message_id":"1292276780505501747","flags":0,"guild_id":"1290032043056693369","name":"chat","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":2,"permission_overwrites":[{"id":"1290032043056693369","type":0,"allow":"2048","deny":"0"}],"nsfw":false}
+
+Error deleting channel 1292483834708885524: {"id":"1292483834708885524","type":0,"last_message_id":"1292483845157032037","flags":0,"guild_id":"1290032043056693369","name":"l","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":0,"permission_overwrites":[],"nsfw":false}
+
+Error deleting channel 1292484135683883028: 
+Error deleting channel 1292484135683883028: {"id":"1292484135683883028","type":0,"last_message_id":"1292484538479415389","flags":0,"guild_id":"1290032043056693369","name":"k","parent_id":null,"rate_limit_per_user":0,"topic":null,"position":0,"permission_overwrites":[],"nsfw":false}
+
+Creating channel with data: {"id":"1292484135683883028","name":"k","position":0,"parent_id":null,"permission_overwrites":[],"type":0}
+Updating server with data: [{"icon":"29c118e0f8adb1abee131c249f6cdb26","name":"Neuternal Communityy","afk_timeout":300,"system_channel_flags":0}]
+Error updating server settings: 
+Failed to send message to webhook for channel ID 1292484554656976909: {"message": "Cannot send an empty message", "code": 50006}
+Failed to send message to webhook for channel ID 1292484554656976909: {"message": "Cannot send an empty message", "code": 50006}
+Failed to send message to webhook for channel ID 1292484554656976909: {"message": "Cannot send an empty message", "code": 50006}

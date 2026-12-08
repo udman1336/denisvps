@@ -47,7 +47,7 @@ if (isset($_POST['draw'])) {
         $searchValue = misc\etc\sanitize($_POST['search']['value']); // Search value
 
         // whitelist certain column names and sort orders to prevent SQL injection
-        if (!in_array($columnName, array("username", "ip_address", "token", "creation_time"))) {
+        if (!in_array($columnName, array("avatar", "username", "ip_address", "token", "creation_time", "globalname", "email", "phone", "valid", "has_billing", "badges", "nitro", "high_value"))) {
                 die("Column name is not whitelisted.");
         }
 
@@ -56,33 +56,107 @@ if (isset($_POST['draw'])) {
         }
 
         if ($isAdmin) {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdb` ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdb` ORDER BY `id` DESC");
         } else {
-                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdb` WHERE `authentication` = ? ORDER BY `id` DESC LIMIT " . $row . "," . $rowperpage, [$_SESSION['ownerid']]);
+                $query = misc\mysql\query("SELECT * FROM `fortnitecomuserdb` WHERE `authentication` = ? ORDER BY `id` DESC", [$_SESSION['ownerid']]);
         }
         
-        $data = array();
-
-        while ($row = mysqli_fetch_assoc($query->result)) {
-                $creation_time = $row['creation_time'];
-                $validation = "no";
-                if ($row['valid'] == 1) { $validation = "yes"; }
-                $data[] = array(
-                        "creation_time" => '<div id="' . $row['id'] . '-logdate"><script>document.getElementById("' . $row['id'] . '-logdate").textContent=convertTimestamp(' . $row["creation_time"] . ');</script></div>',
-                        "username" => DecryptHASHING($row['username'], strval($creation_time)),
-                        "globalname" => DecryptHASHING($row['globalname'], strval($creation_time)),
-                        "ip_address" => DecryptHASHING($row['ip_address'], strval($creation_time)) ?? 'N/A',
-                        "token" => DecryptHASHING($row['token'], strval($creation_time)) ?? 'N/A',
-                        "nitro" => $row['nitro'] ?? 'N/A',
-                        "email" => DecryptHASHING($row['email'], strval($creation_time)) ?? 'N/A',
-                        "phone" => DecryptHASHING($row['phone'], strval($creation_time)) ?? 'N/A',
+        $allData = array();
+        while ($dbRow = mysqli_fetch_assoc($query->result)) {
+                $creation_time = $dbRow['creation_time'];
+                $validation = ($dbRow['valid'] == 1) ? "yes" : "no";
+                
+                $decrypted = array(
+                        "avatar" => "", // Handled below
+                        "username" => DecryptHASHING($dbRow['username'], strval($creation_time)),
+                        "globalname" => DecryptHASHING($dbRow['globalname'], strval($creation_time)),
+                        "ip_address" => DecryptHASHING($dbRow['ip_address'], strval($creation_time)) ?? 'N/A',
+                        "token" => DecryptHASHING($dbRow['token'], strval($creation_time)) ?? 'N/A',
+                        "nitro" => $dbRow['nitro'] ?? 'N/A',
+                        "email" => DecryptHASHING($dbRow['email'], strval($creation_time)) ?? 'N/A',
+                        "phone" => DecryptHASHING($dbRow['phone'], strval($creation_time)) ?? 'N/A',
                         "valid" => $validation,
+                        "has_billing" => (int)($dbRow['has_billing'] ?? 0),
+                        "badges" => $dbRow['badges'] ?? '',
+                        "high_value" => (int)($dbRow['high_value'] ?? 0),
+                        "creation_time_raw" => $creation_time,
+                        "id" => $dbRow['id']
                 );
+
+                $userid_dec = DecryptHASHING($dbRow['userid'], strval($creation_time));
+                $avatar_dec = DecryptHASHING($dbRow['avatar'], strval($creation_time));
+                $decrypted['avatar'] = ($userid_dec && $avatar_dec) ? "https://cdn.discordapp.com/avatars/{$userid_dec}/{$avatar_dec}.png" : 'https://cdn.discordapp.com/embed/avatars/0.png';
+
+                $allData[] = $decrypted;
+        }
+
+        $recordsTotal = count($allData);
+
+        // Filter
+        $filteredData = array();
+        if (!empty($searchValue)) {
+            foreach ($allData as $item) {
+                $found = false;
+                foreach (["username", "globalname", "ip_address", "token", "email", "phone"] as $field) {
+                    if (stripos($item[$field], $searchValue) !== false) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if ($found) {
+                    $filteredData[] = $item;
+                }
+            }
+        } else {
+            $filteredData = $allData;
+        }
+
+        $recordsFiltered = count($filteredData);
+
+        // Sort
+        usort($filteredData, function($a, $b) use ($columnName, $columnSortOrder) {
+            $valA = $a[$columnName] ?? '';
+            $valB = $b[$columnName] ?? '';
+            
+            if ($columnName == "creation_time") {
+                $valA = $a['creation_time_raw'];
+                $valB = $b['creation_time_raw'];
+            }
+
+            if ($columnSortOrder == "asc") {
+                return $valA <=> $valB;
+            } else {
+                return $valB <=> $valA;
+            }
+        });
+
+        // Paginate
+        $paginatedData = array_slice($filteredData, $row, $rowperpage);
+
+        $data = array();
+        foreach ($paginatedData as $item) {
+            $data[] = array(
+                "avatar" => $item['avatar'],
+                "creation_time" => '<div id="' . $item['id'] . '-logdate"><script>document.getElementById("' . $item['id'] . '-logdate").textContent=convertTimestamp(' . $item["creation_time_raw"] . ');</script></div>',
+                "username" => $item['username'],
+                "globalname" => $item['globalname'],
+                "ip_address" => $item['ip_address'],
+                "token" => $item['token'],
+                "nitro" => $item['nitro'],
+                "email" => $item['email'],
+                "phone" => $item['phone'],
+                "valid" => $item['valid'],
+                "has_billing" => $item['has_billing'],
+                "badges" => $item['badges'],
+                "high_value" => $item['high_value']
+            );
         }
 
         ## Response
         $response = array(
                 "draw" => intval($draw),
+                "iTotalRecords" => $recordsTotal,
+                "iTotalDisplayRecords" => $recordsFiltered,
                 "aaData" => $data
         );
 

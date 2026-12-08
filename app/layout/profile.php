@@ -68,7 +68,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Finally, output the HTML with the calculated classes
         if (strtoupper($role) === "SELLER") {
-            echo "<p class=\"$cssClasses\">" . strtoupper($role) . " PLAN (SIGMA)</p>";
+            //echo "<p class=\"$cssClasses\">" . strtoupper($role) . " PLAN (SIGMA)</p>";
+            echo "<p class=\"$cssClasses\">" . strtoupper("UdLogger Free") . "</p>";
+        }
+        else if (strtoupper($role) === "PREMIUM") {
+            echo "<p class=\"$cssClasses\">" . strtoupper("UdLogger Premium") . "</p>";
         } else {
             echo "<p class=\"$cssClasses\">" . strtoupper($role) . " PLAN</p>";
         }

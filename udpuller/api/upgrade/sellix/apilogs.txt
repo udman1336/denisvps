@@ -1,0 +1,20 @@
+[2024-11-25 19:06:54] Received payload: 
+[2024-11-25 19:06:54] Calculated signature: b8c4a32b9db2ed0007eac7f7cf21642317c957542b12b49862f510f393c8751372dce6a176017889dc6ecc5238a3a1a48a6a3b551a3b5ad43bc9d8df3cc605d8
+[2024-11-25 19:06:54] Received signature: 
+[2024-11-25 19:06:54] Signature verification failed.
+[2024-11-25 19:09:25] Received payload: 
+[2024-11-25 19:09:25] Calculated signature: b8c4a32b9db2ed0007eac7f7cf21642317c957542b12b49862f510f393c8751372dce6a176017889dc6ecc5238a3a1a48a6a3b551a3b5ad43bc9d8df3cc605d8
+[2024-11-25 19:09:25] Received signature: 
+[2024-11-25 19:09:25] Signature verification failed.
+[2024-11-25 19:09:27] Received payload: 
+[2024-11-25 19:09:27] Calculated signature: 131c61ae31638b8406b45e53469a2425c071843c074dee99204ed81a37ee720a6891505d54bc8fc8cfaff8bc1992e903b20ea4214867bf93df99c1c00e634724
+[2024-11-25 19:09:27] Received signature: 131c61ae31638b8406b45e53469a2425c071843c074dee99204ed81a37ee720a6891505d54bc8fc8cfaff8bc1992e903b20ea4214867bf93df99c1c00e634724
+[2024-11-25 19:09:27] Signature verification passed.
+[2024-11-25 19:09:27] Order ID: 14918696, Username: udman1337, Product: UdPuller Lifetime, Status: COMPLETED
+[2024-11-25 19:09:27] Account upgraded successfully for username: udman1337
+[2024-12-01 01:27:39] Order ID: 15009636, Username: Noziey1x, Product: UdPuller Lifetime, Status: COMPLETED
+[2024-12-01 01:27:39] Account upgraded successfully for username: Noziey1x
+[2024-12-03 19:23:33] Order ID: 15053475, Username: ykshxdow, Product: UdPuller Lifetime, Status: COMPLETED
+[2024-12-03 19:23:33] Account upgraded successfully for username: ykshxdow
+[2024-12-27 00:07:11] Order ID: 15434697, Username: Bxxil34, Product: UdPuller Lifetime, Status: COMPLETED
+[2024-12-27 00:07:11] Account upgraded successfully for username: Bxxil34

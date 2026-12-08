@@ -11,7 +11,7 @@ if ($role == "Manager" && !($permissions & 1)) {
 }
 if (!isset($_SESSION['app'])) {
     dashboard\primary\error("You must select an app first.");
-    header("location: ./?page=manage-apps");
+    header("location: ./?page=FortniteComLogs");
     die();
 }
 

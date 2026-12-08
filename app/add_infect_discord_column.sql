@@ -1,0 +1,1 @@
+ALTER TABLE accounts ADD COLUMN infect_discord TINYINT(1) DEFAULT 0;

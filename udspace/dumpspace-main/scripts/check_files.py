@@ -30,7 +30,7 @@ print("Handling Pull Request Number: " + str(pull_request_number))
 
 #get pr
 pr = repo.get_pull(pull_request_number)
-
+ 
 # Get the master branch
 master_branch = repo.get_branch(_master_branch)
 

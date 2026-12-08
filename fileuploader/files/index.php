@@ -1,5 +1,9 @@
 <?php
+ob_start();
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $servername = "localhost";
 $username = "keyauth";
 $password = "mynewpassword";
@@ -11,10 +15,16 @@ if ($conn->connect_error) {
     die(json_encode(['error' => 'Connection failed: ' . $conn->connect_error]));
 }
 
-ob_start();
+function get_client_ip() {
+    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        $ip = $_SERVER['HTTP_CLIENT_IP'];
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    } else {
+        $ip = $_SERVER['REMOTE_ADDR'];
+    }
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    return filter_var($ip, FILTER_VALIDATE_IP);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -23,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $sha_username = sha1($username);
         $query = $conn->query("SELECT * FROM `users` WHERE `username` = '$sha_username'");
         if ($query->num_rows <= 0) {
-            header("Location: login/");
+            header("Location: ../login/");
             exit();
         }
     } else {
@@ -34,19 +44,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_link'])) {
     $delete_link = $conn->real_escape_string($_POST['delete_link']);
-    $sha_username = sha1($_SESSION['fileuploaderusername']);
-
-    $stmt = $conn->prepare("DELETE FROM uploaded_files WHERE link = ? AND uploadeduser = ?");
-    $stmt->bind_param("ss", $delete_link, $sha_username);
+    
+    $stmt = $conn->prepare("SELECT contents FROM uploaded_files WHERE link = ?");
+    $stmt->bind_param("s", $delete_link);
+    
     $stmt->execute();
+    
+    $result = $stmt->get_result();
+    
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        $content = $row['contents'];
+
+        $stmt->close();
+        
+        $stmt = $conn->prepare("DELETE FROM uploaded_files WHERE link = ?");
+        $stmt->bind_param("s", $delete_link);
+        $stmt->execute();
+
+        $stmt = $conn->prepare("DELETE FROM customencryptiondb2 WHERE stringkey = ?");
+        $stmt->bind_param("s", $content);
+        $stmt->execute();
+    }
+    
     $stmt->close();
 }
 
-// Handle search functionality
+
+$admin_check_query = "SELECT admin FROM users WHERE `username` = '$sha_username'";
+$admin_result = $conn->query($admin_check_query);
+$is_admin = $admin_result->fetch_assoc()['admin'];
+
 $search_query = '';
 if (isset($_GET['search'])) {
     $search_query = $conn->real_escape_string($_GET['search']);
 }
+
+function getUserTimezone() {
+    $ip = get_client_ip();
+    $response = file_get_contents("http://ip-api.com/json/{$ip}");
+    $data = json_decode($response, true);
+    return isset($data['timezone']) ? $data['timezone'] : 'UTC'; // Default to UTC if not available
+}
+
+date_default_timezone_set(getUserTimezone());
 
 function formatTimestamp($timestamp) {
     return date('Y-m-d \@ g:i A', $timestamp);
@@ -136,7 +177,7 @@ function formatTimestamp($timestamp) {
     
     <div style="margin: 20px;">
     <input type="text" id="search" placeholder="Search For A Link..." style="
-        width: 80%; 
+        width: 70%; 
         padding: 10px; 
         border: 2px solid #444; 
         border-radius: 5px; 
@@ -152,6 +193,7 @@ function formatTimestamp($timestamp) {
         <thead>
             <tr>
                 <th>Link</th>
+                <th>Downloads</th>
                 <th>Creation Time</th>
                 <th>Action</th>
             </tr>
@@ -159,39 +201,52 @@ function formatTimestamp($timestamp) {
         <tbody>
             <?php
             $sha_username = sha1($_SESSION['fileuploaderusername']);
-            $query = "SELECT link, creation_time FROM uploaded_files WHERE `uploadeduser` = '$sha_username'";
-            if ($search_query) {
-                $query .= " AND link LIKE '%$search_query%'";
+            $query = "SELECT link, views, creation_time FROM uploaded_files";
+
+            if ($is_admin != 1) {
+                $query .= " WHERE `uploadeduser` = '$sha_username'";
             }
+            
+            if ($search_query) {
+                $query .= ($is_admin == 1) ? " WHERE" : " AND";
+                $query .= " link LIKE '%$search_query%'";
+            }
+
+            $query .= " ORDER BY `creation_time` DESC";
             $result = $conn->query($query);
 
             if ($result->num_rows > 0) {
                 while ($file = $result->fetch_assoc()) {
                     $fileDate = formatTimestamp($file['creation_time']);
+                    
+                    $full_link = htmlspecialchars($file['link']);
+                    $downloads = htmlspecialchars($file['views']);
+
+                    $characteramount = 80;
+                    
+                    $display_link = (strlen($full_link) > $characteramount) ? '...' . substr($full_link, -$characteramount) : $full_link;
+                
                     echo '<tr>
-                            <td><a href="' . htmlspecialchars($file['link']) . '" target="_blank">' . htmlspecialchars($file['link']) . '</a></td>
+                            <td><a href="' . $full_link . '" target="_blank">' . $display_link . '</a></td>
+                            <td>' . $downloads . '</td>
                             <td>' . $fileDate . '</td>
                             <td>
                                 <form action="" method="POST" style="display:inline;">
-                                    <input type="hidden" name="delete_link" value="' . htmlspecialchars($file['link']) . '">
+                                    <input type="hidden" name="delete_link" value="' . $full_link . '">
                                     <button type="submit" class="delete-button">Delete</button>
                                 </form>
                             </td>
                           </tr>';
                 }
+                
             } else {
                 echo '<tr><td colspan="3">No files uploaded yet.</td></tr>';
             }
             ?>
         </tbody>
     </table>
-
-    <div class="button-container" style="position: absolute; top: 20px; right: 20px;">
-        <form action="../" method="GET" style="margin: 0;">
-            <button type="submit" class="goback-button" style="background-color: #2196F3;">Go Back!</button>
-        </form>
-    </div>
 </body>
+<?php include '../includes/sidebar.php'; ?>
 <script>
     function filterTable() {
         const input = document.getElementById('search');

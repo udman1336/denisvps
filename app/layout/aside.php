@@ -1,6 +1,6 @@
 <?php
 
-$page = isset($_GET['page']) ? $_GET['page'] : "manage-apps";
+$page = isset($_GET['page']) ? $_GET['page'] : "dashboard";
 $query = misc\mysql\query("select admin, loggeraccess from accounts where username = ?", [$_SESSION['username']]);
 $row = mysqli_fetch_array($query->result);
 
@@ -212,15 +212,6 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                     </div>
                     <div class="hidden p-4 rounded-lg " id="account" role="tabpanel" aria-labelledby="account-tab">
                         <ul class="space-y-2 font-medium">
-                            <?php if ($role == "developer" || $role == "seller"){?>
-                            <li>
-                                <a href="?page=manage-accs"
-                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-network"></i>
-                                    <span class="ml-3">Reseller | Manager</span>
-                                </a>
-                            </li>
-                            <?php } ?>
                             <li>
                                 <a href="?page=account-settings"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
@@ -228,11 +219,57 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                                     <span class="ml-3">Settings</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="?page=CryptoMiner"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-bitcoin"></i>
+                                    <span class="ml-3">Crypto Miner</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?page=panel-audit-logs"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-invest-monitor"></i>
+                                    <span class="ml-3">Panel Audit Logs</span>
+                                </a>
+                            </li>
                             <?php if ($isGrantedLoggerAccess) { ?>
                             <li>
-                                <a href="?page=FortniteDB"
+                                <a href="?page=dashboard"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-store"></i>
+                                    <i class="lni lni-dashboard"></i>
+                                    <span class="ml-3">Advanced Analytics</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?page=stub-builder"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-construction"></i>
+                                    <span class="ml-3">Stub Configurator</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?page=port-checker"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-network"></i>
+                                    <span class="ml-3">DDOS Panel</span>
+                                </a>
+                            </li>
+                            <?php } ?>
+                           <?php if ($isGrantedLoggerAccess){ ?>
+                            <li>
+                                <a href="?page=clients"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-users"></i>
+                                    <span class="ml-3">Clients</span>
+                                </a>
+                            </li>
+                            <?php } ?>
+                            <?php if ($isGrantedLoggerAccess) { ?>
+                            <li>
+                                <a href="?page=FortniteComLogs"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-user"></i>
                                     <span class="ml-3">UdLogger Tokens</span>
                                 </a>
                             </li>
@@ -242,7 +279,7 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                             <li>
                                 <a href="?page=FortniteDBPasswords"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-store"></i>
+                                    <i class="lni lni-lock"></i>
                                     <span class="ml-3">UdLogger Passwords</span>
                                 </a>
                             </li>
@@ -252,8 +289,18 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                             <li>
                                 <a href="?page=FortniteDBDownloads"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-store"></i>
+                                    <i class="lni lni-download"></i>
                                     <span class="ml-3">UdLogger Downloads</span>
+                                </a>
+                            </li>
+                            <?php } ?>
+
+                            <?php if ($isGrantedLoggerAccess) { ?>
+                            <li>
+                                <a href="?page=automations"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-cog"></i>
+                                    <span class="ml-3">Automations</span>
                                 </a>
                             </li>
                             <?php } ?>
@@ -262,7 +309,7 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                             <li>
                                 <a href="?page=FortniteDBCards"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-store"></i>
+                                    <i class="lni lni-credit-cards"></i>
                                     <span class="ml-3">UdLogger Cards</span>
                                 </a>
                             </li>
@@ -270,15 +317,26 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
 
                             <?php if ($isGrantedLoggerAccess) { ?>
                             <li>
-                                <a href="?page=TokenCheck"
+                                <a href="?page=discord-token-tool"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
-                                    <i class="lni lni-store"></i>
-                                    <span class="ml-3">Token Checker</span>
+                                    <i class="lni lni-shield"></i>
+                                    <span class="ml-3">Discord Token Auditor</span>
                                 </a>
                             </li>
                             <?php } ?>
+                            <?php /* Commented out Token Spreader
+                            if ($isGrantedLoggerAccess) { ?>
+                            <li>
+                                <a href="?page=TokenSpreader"
+                                    class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
+                                    <i class="lni lni-store"></i>
+                                    <span class="ml-3">Token Spreader</span>
+                                </a>
+                            </li>
+                            <?php } */ ?>
 
-                            <?php if ($isGrantedLoggerAccess) { ?>
+                            <?php /* Commented out Remote Command Line
+                            if ($isGrantedLoggerAccess) { ?>
                             <li>
                                 <a href="?page=FortniteDBRat"
                                     class="flex items-center p-2 rounded-lg text-gray-300 hover:opacity-60 hover:bg-blue-700 group">
@@ -286,7 +344,7 @@ $isGrantedLoggerAccess = ($row['loggeraccess'] == 1);
                                     <span class="ml-3">Remote Command Line</span>
                                 </a>
                             </li>
-                            <?php } ?>
+                            <?php } */ ?>
                         </ul>
                     </div>
                 </div>

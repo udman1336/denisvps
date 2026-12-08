@@ -430,7 +430,7 @@ function send($username, $email, $content, $subject) {
                   <table class="email-content" width="100%" cellpadding="0" cellspacing="0" role="presentation">
                     <tr>
                       <td class="email-masthead" style="text-align: center";>
-                        <a href="https://spoofer.mom" class="f-fallback email-masthead_name">
+                        <a href="https://udmanservices.online" class="f-fallback email-masthead_name">
                         <img src="https://cdn.keyauth.cc/v2/assets/media/logos/logo-1-white.png" width="180" height="100">
                       </a>
                       </td>

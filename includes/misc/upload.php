@@ -50,7 +50,7 @@ function add($url, $authed, $secret = null)
   $fn = basename($url);
   $fs = etc\formatBytes($filesize);
 
-  if (strlen($fn) > 49) {
+  if (strlen($fn) > 199) {
     return 'name_too_large';
   }
 

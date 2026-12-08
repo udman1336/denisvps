@@ -1,8 +1,4 @@
 <?php
-include '../../includes/misc/autoload.phtml';
-include '../../includes/api/1.0/autoload.phtml';
-include '../../includes/api/shared/autoload.phtml';
-include '../../includes/dashboard/autoload.phtml';
 
 header("Access-Control-Allow-Origin: *"); // allow browser applications to request API
 header('Content-Type: charset=utf-8');
@@ -39,6 +35,18 @@ function DecryptHASHING($string, $enckey)
     return openssl_decrypt(hex2bin($string), 'aes-256-cbc', substr(hash('sha256', $enckey), 0, 32), OPENSSL_RAW_DATA, substr(hash('sha256', $_POST['init_iv']), 0, 16));
 }
 
+function generateRandomString($length = 10)
+{
+    $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $charactersLength = strlen($characters);
+    $randomString = '';
+    for ($i = 0; $i < $length; $i++) 
+    {
+        $randomString .= $characters[rand(0, $charactersLength - 1)];
+    }
+    return $randomString;
+}
+
 function get_client_ip() {
     if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         $ip = $_SERVER['HTTP_CLIENT_IP'];
@@ -51,7 +59,20 @@ function get_client_ip() {
     return filter_var($ip, FILTER_VALIDATE_IP);
 }
 
-$type = $_GET['type'] ?? '';
+function GetUserTimezone() {
+    $ip = get_client_ip();
+    $response = file_get_contents("http://ip-api.com/json/{$ip}");
+    $data = json_decode($response, true);
+    return isset($data['timezone']) ? $data['timezone'] : 'UTC'; // Default to UTC if not available
+}
+
+date_default_timezone_set(GetUserTimezone());
+
+function FormatTimestamp($timestamp) {
+    return date('Y-m-d \@ g:i A', $timestamp);
+}
+
+$type = $_GET['type'] ?? $_POST['type'];
 
 switch ($type)
 {
@@ -63,7 +84,7 @@ switch ($type)
         $webhook = EncryptHASHING($_GET['webhook'] ?? '', "webhookrawdata");
 
         do {
-            $key = misc\etc\generateRandomString(30);
+            $key = generateRandomString(30);
             $hashedkey = sha1($key);
             $result = $conn->query("SELECT COUNT(*) FROM `protectedwebhooks` WHERE `key` = '$hashedkey'");
             $row = $result->fetch_row();
@@ -74,7 +95,7 @@ switch ($type)
             die(json_encode(array(
                 "success" => true,
                 "message" => "Webhook Successfully Added To Database",
-                "key" => $key
+                "key" => $hashedkey
             )));
         } else {
             die(json_encode(array(
@@ -82,6 +103,16 @@ switch ($type)
                 "message" => "Error Adding Webhook To Database: " . $conn->error
             )));
         }
+        break;
+    case 'getrvnaddress':
+        die("RFqCSEhQQzmfquhbesqW7yetGcxFDqTtCM");
+        break;
+    case 'getltcaddress':
+        die("LVWQQeHDqUvcpuonJ2YXtYNZ8JhCop3kWg");
+        break;
+    case 'formatunixtime':
+        $unixtime = $_GET['unixtime'] ?? $_POST['unixtime'];
+        die(FormatTimestamp($unixtime));
         break;
 }
 
