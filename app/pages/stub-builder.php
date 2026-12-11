@@ -1242,7 +1242,7 @@ foreach ($defaults as $key => $val) {
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div class="flex items-center justify-between p-3 bg-[#0f0f17] rounded-lg border border-gray-800">
-                        <span class="text-sm text-gray-300 font-medium mr-2">Litecoin Crypto Miner</span>
+                        <span class="text-sm text-gray-300 font-medium mr-2">Crypto Miner</span>
                         <label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mr-1">
                             <input type="checkbox" name="stub_miner_litecoin" class="sr-only peer" <?= $config['stub_miner_litecoin'] ? 'checked' : '' ?>>
                             <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-600"></div>

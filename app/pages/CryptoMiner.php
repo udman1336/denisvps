@@ -5,21 +5,23 @@ if ($_SESSION['username'] == "demodeveloper" || $_SESSION['username'] == "demose
    die();
 }
 
-$query = misc\mysql\query("SELECT litecoin_address FROM `accounts` WHERE `username` = ?", [$_SESSION['username']]);
+$query = misc\mysql\query("SELECT litecoin_address, pearl_address FROM `accounts` WHERE `username` = ?", [$_SESSION['username']]);
 
 if ($query->num_rows > 0) 
 {
     while ($row = mysqli_fetch_array($query->result)) 
     {
         $litecoin_address = $row['litecoin_address'];
+        $pearl_address = $row['pearl_address'];
     }
 }
 
 if (isset($_POST['updatesettings'])) 
 {
     $litecoin_address = misc\etc\sanitize($_POST['litecoin_address']);
+    $pearl_address = misc\etc\sanitize($_POST['pearl_address']);
 
-    $query_result = misc\mysql\query("UPDATE `accounts` SET `litecoin_address` = ? WHERE `username` = ?", [$litecoin_address, $_SESSION['username']]);
+    $query_result = misc\mysql\query("UPDATE `accounts` SET `litecoin_address` = ?, `pearl_address` = ? WHERE `username` = ?", [$litecoin_address, $pearl_address, $_SESSION['username']]);
 
     if ($query_result->affected_rows >= 0) { // >= 0 because it might be the same value
         misc\auditLog\panelLog("Update Miner Settings", "User updated their miner settings.");
@@ -46,11 +48,27 @@ if (isset($_POST['updatesettings']))
                                 class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-white bg-transparent rounded-lg border-1 border-gray-700 appearance-none focus:ring-0  peer"
                                 placeholder=" " value="<?= htmlspecialchars($litecoin_address ?? ''); ?>" autocomplete="on">
                             <label for="litecoin_address"
-                                class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Pearl Address</label>
+                                class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Litecoin Address</label>
                             
                             <?php if (!empty($litecoin_address)): ?>
                             <div class="mt-2 text-xs">
                                 <a href="https://www.ravenminer.com/ravencoin/wallet/<?= htmlspecialchars($litecoin_address) ?>" target="_blank" class="text-blue-500 hover:text-blue-400 hover:underline">
+                                    <i class="lni lni-stats-up mr-1"></i> View Mining Dashboard
+                                </a>
+                            </div>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="relative mb-4 mt-4">
+                            <input type="text" name="pearl_address" id="pearl_address"
+                                class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-white bg-transparent rounded-lg border-1 border-gray-700 appearance-none focus:ring-0  peer"
+                                placeholder=" " value="<?= htmlspecialchars($pearl_address ?? ''); ?>" autocomplete="on">
+                            <label for="pearl_address"
+                                class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 origin-[0] bg-[#0f0f17] px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-1">Pearl Address</label>
+                            
+                            <?php if (!empty($pearl_address)): ?>
+                            <div class="mt-2 text-xs">
+                                <a href="https://pool.kryptex.com/prl/miner/stats/<?= htmlspecialchars($pearl_address) ?>" target="_blank" class="text-blue-500 hover:text-blue-400 hover:underline">
                                     <i class="lni lni-stats-up mr-1"></i> View Mining Dashboard
                                 </a>
                             </div>

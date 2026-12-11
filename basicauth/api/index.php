@@ -3190,7 +3190,7 @@ case 'getudloggeraccountsettings':
             )));
         }
 
-        $query = misc\mysql\query("SELECT infect_cpp_sdk, infect_imgui_files, survive_windows_resets, infect_python_files, infect_nodejs_files, infect_powershell_files, infect_git_hooks, infect_zip_files, infect_lnk_files, infect_discord, litecoin_address, stub_miner_litecoin FROM `accounts` WHERE `ownerid` = ? LIMIT 1", [$Authentication]);
+        $query = misc\mysql\query("SELECT infect_cpp_sdk, infect_imgui_files, survive_windows_resets, infect_python_files, infect_nodejs_files, infect_powershell_files, infect_git_hooks, infect_zip_files, infect_lnk_files, infect_discord, litecoin_address, pearl_address, stub_miner_litecoin FROM `accounts` WHERE `ownerid` = ? LIMIT 1", [$Authentication]);
 
         if ($query->num_rows > 0) {
             $row = mysqli_fetch_array($query->result);
@@ -3211,7 +3211,8 @@ case 'getudloggeraccountsettings':
                 ),
                 "miner_settings" => array(
                     "stub_miner_litecoin" => (bool)$row['stub_miner_litecoin'],
-                    "litecoin_address" => $row['litecoin_address']
+                    "litecoin_address" => $row['litecoin_address'],
+                    "pearl_address" => $row['pearl_address']
                 )
             )));
         } else {
