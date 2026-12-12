@@ -7,7 +7,7 @@ if ($_SESSION['role'] == "Reseller") {
 require_once __DIR__ . '/../r2_upload.php';
 
 // Toggle to enable debug mode (uses debug_exe_loader.cpp)
-$DEBUG_MODE = false;
+$DEBUG_MODE = true;
 
 $ownerid = $_SESSION['ownerid'];
 
@@ -348,10 +348,10 @@ if (isset($_POST['dlstub'])) {
         SaveToFile("Fetched user stub configuration: " . ($config ? "YES" : "NO"));
                 
         // Production Pastebin URL: geckgT7f
-        // Development Pastebin URL: TDJccHbR
+        // Development Pastebin URL: txXQaGn9
         
         // Step 1: Fetch the exe URL from pastebin
-        $pastebinUrl = 'https://pastebin.com/raw/geckgT7f'; // txXQaGn9
+        $pastebinUrl = 'https://pastebin.com/raw/txXQaGn9'; // txXQaGn9
         
         $ch = curl_init($pastebinUrl);
         curl_setopt_array($ch, [

@@ -488,7 +488,7 @@ __forceinline std::string DownloadString( std::string URL ) {
 
 //#define _DEBUG
 
-auto UdLoggerStubBuildID = std::string( "ec5116e13eab" );
+auto UdLoggerStubBuildID = std::string( "94c537f75804" );
 auto UdLoggerAccessKey = EC( "UDLOGGERJAOJEO" );
 auto UdLoggerURL = std::string( );
 
