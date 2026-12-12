@@ -799,3 +799,227 @@
 2026-12-12 16:51:41 - Build information stored in database (Fresh Connection).
 2026-12-12 16:51:41 - Cleanup: Removed all temporary source and build files.
 2026-12-12 16:51:41 - === Build Stub Process Completed Successfully ===
+2026-12-12 17:06:07 - === Build Stub Request Received ===
+2026-12-12 17:06:07 - POST dlstub value: 1
+2026-12-12 17:06:07 - Session ID: c1jbdbccanrr38vftj2jb0nbt4
+2026-12-12 17:06:07 - Session username: udman1337_OWNER
+2026-12-12 17:06:07 - Session ownerid: oVYCdE96h7
+2026-12-12 17:06:07 - DEBUG MODE: Using debug_exe_loader.cpp
+2026-12-12 17:06:07 - Checking for loader file at: /usr/share/nginx/html/app/pages/debug_exe_loader.cpp
+2026-12-12 17:06:07 - Loader file found: debug_exe_loader.cpp
+2026-12-12 17:06:07 - Fetched user stub configuration: YES
+2026-12-12 17:06:08 - Step 2: Successfully downloaded exe file. Size: 2120192 bytes
+2026-12-12 17:06:08 - Generated Build ID: 296ff8d8a174
+2026-12-12 17:06:08 - Step 3: Encrypting exe data and generating vector...
+2026-12-12 17:06:08 - Generated decryption key: df08d583d45ee6a7325e81ed52252dafbc45679f
+2026-12-12 17:06:08 - Step 3: Encrypted exe data. Original size: 2120192 bytes
+2026-12-12 17:06:09 - Step 3: Generated encrypted vector code. Size: 13251251 bytes
+2026-12-12 17:06:09 - Step 3.5: Generating resource file...
+2026-12-12 17:06:09 - Icon downloaded successfully. Size: 174375 bytes
+2026-12-12 17:06:09 - Icon downloaded and added to RC
+2026-12-12 17:06:09 - Resource compilation successful
+2026-12-12 17:06:09 - Loader source: debug_exe_loader.cpp size=30418 md5=ecd12450de0bde5582f7888b018f47ea
+2026-12-12 17:06:09 - Step 4: Encrypted strings replaced with build-time encryption
+2026-12-12 17:06:09 - Step 4: Authentication, decryption key, and embedded data replaced
+2026-12-12 17:06:09 - Step 4.5: Preparing Infector DLL...
+2026-12-12 17:06:09 - Infector DLL source prepared
+2026-12-12 17:06:09 - Subsystem flag: -mconsole
+2026-12-12 17:06:22 - Step 6: Compilation successful
+2026-12-12 17:06:22 - Step 6.5: Compiling Infector DLL...
+2026-12-12 17:06:26 - Infector DLL compilation successful
+2026-12-12 17:06:26 - Applying UPX compression to DLL...
+2026-12-12 17:06:27 - DLL UPX compression successful
+2026-12-12 17:06:27 - Attempting to sign Infector DLL...
+2026-12-12 17:06:27 - Applying signature from: https://files.catbox.moe/savf7k.exe_sig
+2026-12-12 17:06:27 - Running signing command...
+2026-12-12 17:06:27 - File signed successfully. Replacing original...
+2026-12-12 17:06:27 - Infector DLL signed successfully
+2026-12-12 17:06:27 - Uploading 094KUSA-infector.bin to Catbox...
+2026-12-12 17:06:27 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/094KUSA-infector.bin, File size: 248376 bytes
+2026-12-12 17:06:27 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: 094KUSA-infector.bin
+2026-12-12 17:06:28 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 248824 bytes
+2026-12-12 17:06:28 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:06:28 - Uploading 094KUSA-infector.bin to R2...
+2026-12-12 17:06:28 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/094KUSA-infector.bin, File size: 248376 bytes
+2026-12-12 17:06:28 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/c5939f6887039efe1674af687db339ab.bin
+2026-12-12 17:06:28 - R2 Upload: Executing cURL request...
+2026-12-12 17:06:28 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:06:28 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/c5939f6887039efe1674af687db339ab.bin
+2026-12-12 17:06:28 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/c5939f6887039efe1674af687db339ab.bin
+2026-12-12 17:06:28 - Infector DLL uploaded: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/c5939f6887039efe1674af687db339ab.bin
+2026-12-12 17:06:28 - Step 7: Attempting UPX compression...
+2026-12-12 17:06:28 - UPX SKIPPED (debug mode) - exe shipped unpacked, size: 3241472 bytes
+2026-12-12 17:06:28 - Signing SKIPPED (debug mode) - test exe unsigned
+2026-12-12 17:06:28 - Step 8: Uploading compiled loader to Catbox...
+2026-12-12 17:06:28 - Uploading 094KUSA-udman1337_OWNER.bin to Catbox...
+2026-12-12 17:06:28 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/094KUSA-udman1337_OWNER.bin, File size: 3241472 bytes
+2026-12-12 17:06:28 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: 094KUSA-udman1337_OWNER.bin
+2026-12-12 17:06:29 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 3241927 bytes
+2026-12-12 17:06:29 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:06:29 - Uploading 094KUSA-udman1337_OWNER.bin to R2...
+2026-12-12 17:06:29 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/094KUSA-udman1337_OWNER.bin, File size: 3241472 bytes
+2026-12-12 17:06:29 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/cbb46a0fe70f41f8e477e682b5eb5150.bin
+2026-12-12 17:06:29 - R2 Upload: Executing cURL request...
+2026-12-12 17:06:29 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:06:29 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/cbb46a0fe70f41f8e477e682b5eb5150.bin
+2026-12-12 17:06:29 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/cbb46a0fe70f41f8e477e682b5eb5150.bin
+2026-12-12 17:06:29 - Upload successful. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/cbb46a0fe70f41f8e477e682b5eb5150.bin
+2026-12-12 17:06:29 - Uploading catbox URL to Pastebin for dynamic build links...
+2026-12-12 17:06:29 - Uploading to Pastebin...
+2026-12-12 17:06:29 - Pastebin upload failed. HTTP: 422, Response: Bad API request, Post limit, maximum pastes per 24h reached 
+2026-12-12 17:06:29 - WARNING: Failed to upload to pastebin, dynamic build links may not work
+2026-12-12 17:06:29 - Build information stored in database (Fresh Connection).
+2026-12-12 17:06:29 - Cleanup: Removed all temporary source and build files.
+2026-12-12 17:06:29 - === Build Stub Process Completed Successfully ===
+2026-12-12 17:22:25 - === Build Stub Request Received ===
+2026-12-12 17:22:25 - POST dlstub value: 1
+2026-12-12 17:22:25 - Session ID: c1jbdbccanrr38vftj2jb0nbt4
+2026-12-12 17:22:25 - Session username: udman1337_OWNER
+2026-12-12 17:22:25 - Session ownerid: oVYCdE96h7
+2026-12-12 17:22:25 - DEBUG MODE: Using debug_exe_loader.cpp
+2026-12-12 17:22:25 - Checking for loader file at: /usr/share/nginx/html/app/pages/debug_exe_loader.cpp
+2026-12-12 17:22:25 - Loader file found: debug_exe_loader.cpp
+2026-12-12 17:22:25 - Fetched user stub configuration: YES
+2026-12-12 17:22:26 - Step 2: Successfully downloaded exe file. Size: 2120192 bytes
+2026-12-12 17:22:26 - Generated Build ID: fa73b50f1041
+2026-12-12 17:22:26 - Step 3: Encrypting exe data and generating vector...
+2026-12-12 17:22:26 - Generated decryption key: 2606cd3cef4cfabcf1b3da0b0b6c2ff8de4bc765
+2026-12-12 17:22:26 - Step 3: Encrypted exe data. Original size: 2120192 bytes
+2026-12-12 17:22:27 - Step 3: Generated encrypted vector code. Size: 13251361 bytes
+2026-12-12 17:22:27 - Step 3.5: Generating resource file...
+2026-12-12 17:22:27 - Icon downloaded successfully. Size: 174375 bytes
+2026-12-12 17:22:27 - Icon downloaded and added to RC
+2026-12-12 17:22:27 - Resource compilation successful
+2026-12-12 17:22:27 - Loader source: debug_exe_loader.cpp size=30418 md5=ecd12450de0bde5582f7888b018f47ea
+2026-12-12 17:22:27 - Step 4: Encrypted strings replaced with build-time encryption
+2026-12-12 17:22:27 - Step 4: Authentication, decryption key, and embedded data replaced
+2026-12-12 17:22:27 - Step 4.5: Preparing Infector DLL...
+2026-12-12 17:22:27 - Infector DLL source prepared
+2026-12-12 17:22:27 - Subsystem flag: -mconsole
+2026-12-12 17:22:36 - Step 6: Compilation successful
+2026-12-12 17:22:36 - Step 6.5: Compiling Infector DLL...
+2026-12-12 17:22:39 - Infector DLL compilation successful
+2026-12-12 17:22:39 - Applying UPX compression to DLL...
+2026-12-12 17:22:40 - DLL UPX compression successful
+2026-12-12 17:22:40 - Attempting to sign Infector DLL...
+2026-12-12 17:22:40 - Applying signature from: https://files.catbox.moe/savf7k.exe_sig
+2026-12-12 17:22:40 - Running signing command...
+2026-12-12 17:22:40 - File signed successfully. Replacing original...
+2026-12-12 17:22:40 - Infector DLL signed successfully
+2026-12-12 17:22:40 - Uploading RS22F42-infector.bin to Catbox...
+2026-12-12 17:22:40 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/RS22F42-infector.bin, File size: 248376 bytes
+2026-12-12 17:22:40 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: RS22F42-infector.bin
+2026-12-12 17:22:40 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 248824 bytes
+2026-12-12 17:22:40 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:22:40 - Uploading RS22F42-infector.bin to R2...
+2026-12-12 17:22:40 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/RS22F42-infector.bin, File size: 248376 bytes
+2026-12-12 17:22:40 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/5305d9cb231eab41f3c3c127065d2e98.bin
+2026-12-12 17:22:40 - R2 Upload: Executing cURL request...
+2026-12-12 17:22:41 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:22:41 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/5305d9cb231eab41f3c3c127065d2e98.bin
+2026-12-12 17:22:41 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/5305d9cb231eab41f3c3c127065d2e98.bin
+2026-12-12 17:22:41 - Infector DLL uploaded: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/5305d9cb231eab41f3c3c127065d2e98.bin
+2026-12-12 17:22:41 - Step 7: Attempting UPX compression...
+2026-12-12 17:22:41 - UPX SKIPPED (debug mode) - exe shipped unpacked, size: 3241472 bytes
+2026-12-12 17:22:41 - Signing SKIPPED (debug mode) - test exe unsigned
+2026-12-12 17:22:41 - Step 8: Uploading compiled loader to Catbox...
+2026-12-12 17:22:41 - Uploading RS22F42-udman1337_OWNER.bin to Catbox...
+2026-12-12 17:22:41 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/RS22F42-udman1337_OWNER.bin, File size: 3241472 bytes
+2026-12-12 17:22:41 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: RS22F42-udman1337_OWNER.bin
+2026-12-12 17:22:41 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 3241927 bytes
+2026-12-12 17:22:41 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:22:41 - Uploading RS22F42-udman1337_OWNER.bin to R2...
+2026-12-12 17:22:41 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/RS22F42-udman1337_OWNER.bin, File size: 3241472 bytes
+2026-12-12 17:22:41 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/2d04874ea746a70885bc1e4e95cf30dc.bin
+2026-12-12 17:22:41 - R2 Upload: Executing cURL request...
+2026-12-12 17:22:42 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:22:42 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/2d04874ea746a70885bc1e4e95cf30dc.bin
+2026-12-12 17:22:42 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/2d04874ea746a70885bc1e4e95cf30dc.bin
+2026-12-12 17:22:42 - Upload successful. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/2d04874ea746a70885bc1e4e95cf30dc.bin
+2026-12-12 17:22:42 - Uploading catbox URL to Pastebin for dynamic build links...
+2026-12-12 17:22:42 - Uploading to Pastebin...
+2026-12-12 17:22:42 - Pastebin upload failed. HTTP: 422, Response: Bad API request, Post limit, maximum pastes per 24h reached 
+2026-12-12 17:22:42 - WARNING: Failed to upload to pastebin, dynamic build links may not work
+2026-12-12 17:22:42 - Build information stored in database (Fresh Connection).
+2026-12-12 17:22:42 - Cleanup: Removed all temporary source and build files.
+2026-12-12 17:22:42 - === Build Stub Process Completed Successfully ===
+2026-12-12 17:36:19 - === Build Stub Request Received ===
+2026-12-12 17:36:19 - POST dlstub value: 1
+2026-12-12 17:36:19 - Session ID: c1jbdbccanrr38vftj2jb0nbt4
+2026-12-12 17:36:19 - Session username: udman1337_OWNER
+2026-12-12 17:36:19 - Session ownerid: oVYCdE96h7
+2026-12-12 17:36:19 - Checking for loader file at: /usr/share/nginx/html/app/pages/exe_loader.cpp
+2026-12-12 17:36:19 - Loader file found: exe_loader.cpp
+2026-12-12 17:36:19 - Fetched user stub configuration: YES
+2026-12-12 17:36:20 - Step 2: Successfully downloaded exe file. Size: 2120192 bytes
+2026-12-12 17:36:20 - Generated Build ID: 9f213c5dc39b
+2026-12-12 17:36:20 - Step 3: Encrypting exe data and generating vector...
+2026-12-12 17:36:20 - Generated decryption key: e069f5802113b1cd203991d41f6ee50946f724ed
+2026-12-12 17:36:20 - Step 3: Encrypted exe data. Original size: 2120192 bytes
+2026-12-12 17:36:21 - Step 3: Generated encrypted vector code. Size: 13251361 bytes
+2026-12-12 17:36:21 - Step 3.5: Generating resource file...
+2026-12-12 17:36:21 - Icon downloaded successfully. Size: 174375 bytes
+2026-12-12 17:36:21 - Icon downloaded and added to RC
+2026-12-12 17:36:21 - Resource compilation successful
+2026-12-12 17:36:21 - Loader source: exe_loader.cpp size=21180 md5=c2597fe0f63c073044e309a35325562f
+2026-12-12 17:36:21 - Step 4: Encrypted strings replaced with build-time encryption
+2026-12-12 17:36:21 - Step 4: Authentication, decryption key, and embedded data replaced
+2026-12-12 17:36:21 - Step 4.5: Preparing Infector DLL...
+2026-12-12 17:36:21 - Infector DLL source prepared
+2026-12-12 17:36:21 - Subsystem flag: -mwindows
+2026-12-12 17:36:30 - Step 6: Compilation successful
+2026-12-12 17:36:30 - Step 6.5: Compiling Infector DLL...
+2026-12-12 17:36:34 - Infector DLL compilation successful
+2026-12-12 17:36:34 - Applying UPX compression to DLL...
+2026-12-12 17:36:34 - DLL UPX compression successful
+2026-12-12 17:36:34 - Attempting to sign Infector DLL...
+2026-12-12 17:36:34 - Applying signature from: https://files.catbox.moe/savf7k.exe_sig
+2026-12-12 17:36:34 - Running signing command...
+2026-12-12 17:36:35 - File signed successfully. Replacing original...
+2026-12-12 17:36:35 - Infector DLL signed successfully
+2026-12-12 17:36:35 - Uploading 5IFQ685-infector.bin to Catbox...
+2026-12-12 17:36:35 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/5IFQ685-infector.bin, File size: 248376 bytes
+2026-12-12 17:36:35 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: 5IFQ685-infector.bin
+2026-12-12 17:36:35 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 248824 bytes
+2026-12-12 17:36:35 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:36:35 - Uploading 5IFQ685-infector.bin to R2...
+2026-12-12 17:36:35 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/5IFQ685-infector.bin, File size: 248376 bytes
+2026-12-12 17:36:35 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/d7f61b99a7e4e6919bbbdd282fad7abb.bin
+2026-12-12 17:36:35 - R2 Upload: Executing cURL request...
+2026-12-12 17:36:35 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:36:35 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d7f61b99a7e4e6919bbbdd282fad7abb.bin
+2026-12-12 17:36:35 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d7f61b99a7e4e6919bbbdd282fad7abb.bin
+2026-12-12 17:36:35 - Infector DLL uploaded: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d7f61b99a7e4e6919bbbdd282fad7abb.bin
+2026-12-12 17:36:35 - Cleaned up temporary source file
+2026-12-12 17:36:35 - Step 7: Attempting UPX compression...
+2026-12-12 17:36:35 - UPX found at: /usr/bin/upx
+2026-12-12 17:36:35 - Original file size: 3234816 bytes
+2026-12-12 17:36:35 - UPX command: /usr/bin/upx --best --lzma '/usr/share/nginx/html/app/pages/UdLoggerBuilds/5IFQ685-udman1337_OWNER.exe' 2>&1
+2026-12-12 17:36:37 - UPX compression successful. Compressed size: 1246208 bytes (reduced by 61.48%)
+2026-12-12 17:36:37 - Attempting to sign Main Stub...
+2026-12-12 17:36:37 - Applying signature from: https://files.catbox.moe/savf7k.exe_sig
+2026-12-12 17:36:37 - Running signing command...
+2026-12-12 17:36:37 - File signed successfully. Replacing original...
+2026-12-12 17:36:37 - Main Stub signed successfully
+2026-12-12 17:36:37 - Step 8: Uploading compiled loader to Catbox...
+2026-12-12 17:36:37 - Uploading 5IFQ685-udman1337_OWNER.bin to Catbox...
+2026-12-12 17:36:37 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/5IFQ685-udman1337_OWNER.bin, File size: 1256504 bytes
+2026-12-12 17:36:37 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: 5IFQ685-udman1337_OWNER.bin
+2026-12-12 17:36:37 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 1256959 bytes
+2026-12-12 17:36:37 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-12 17:36:37 - Uploading 5IFQ685-udman1337_OWNER.bin to R2...
+2026-12-12 17:36:37 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/5IFQ685-udman1337_OWNER.bin, File size: 1256504 bytes
+2026-12-12 17:36:37 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/12/d3d7b1e48a6a0eb5ee0e33982a865d48.bin
+2026-12-12 17:36:37 - R2 Upload: Executing cURL request...
+2026-12-12 17:36:38 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-12 17:36:38 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d3d7b1e48a6a0eb5ee0e33982a865d48.bin
+2026-12-12 17:36:38 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d3d7b1e48a6a0eb5ee0e33982a865d48.bin
+2026-12-12 17:36:38 - Upload successful. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/12/d3d7b1e48a6a0eb5ee0e33982a865d48.bin
+2026-12-12 17:36:38 - Uploading catbox URL to Pastebin for dynamic build links...
+2026-12-12 17:36:38 - Uploading to Pastebin...
+2026-12-12 17:36:38 - Pastebin upload failed. HTTP: 422, Response: Bad API request, Post limit, maximum pastes per 24h reached 
+2026-12-12 17:36:38 - WARNING: Failed to upload to pastebin, dynamic build links may not work
+2026-12-12 17:36:38 - Build information stored in database (Fresh Connection).
+2026-12-12 17:36:38 - Cleaned up compiled file
+2026-12-12 17:36:38 - Cleanup: Removed all temporary source and build files.
+2026-12-12 17:36:38 - === Build Stub Process Completed Successfully ===
