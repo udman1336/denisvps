@@ -4864,3 +4864,75 @@
 2026-12-13 15:18:47 - Cleaned up compiled file
 2026-12-13 15:18:47 - Cleanup: Removed all temporary source and build files.
 2026-12-13 15:18:47 - === Build Stub Process Completed Successfully ===
+2026-12-14 23:45:00 - === Build Stub Request Received ===
+2026-12-14 23:45:00 - POST dlstub value: 1
+2026-12-14 23:45:00 - Session ID: kplbcis94tqa55khalqm7j26tq
+2026-12-14 23:45:00 - Session username: jurmangonmakeitout
+2026-12-14 23:45:00 - Session ownerid: VM2LTCHS0Y
+2026-12-14 23:45:00 - Checking for loader file at: /usr/share/nginx/html/app/pages/exe_loader.cpp
+2026-12-14 23:45:00 - Loader file found: exe_loader.cpp
+2026-12-14 23:45:00 - Fetched user stub configuration: YES
+2026-12-14 23:45:01 - Step 2: Successfully downloaded exe file. Size: 453120 bytes
+2026-12-14 23:45:01 - Generated Build ID: 0883426abcc5
+2026-12-14 23:45:01 - Step 3: Encrypting exe data and generating vector...
+2026-12-14 23:45:01 - Generated decryption key: 379a1b164b98ac552260191d6743783584dd7fc2
+2026-12-14 23:45:01 - Step 3: Encrypted exe data. Original size: 453120 bytes
+2026-12-14 23:45:01 - Step 3: Generated encrypted vector code. Size: 2832161 bytes
+2026-12-14 23:45:01 - Step 3.5: Generating resource file...
+2026-12-14 23:45:01 - Icon downloaded successfully. Size: 5101 bytes
+2026-12-14 23:45:01 - Icon auto-converted to .ico format
+2026-12-14 23:45:01 - Icon downloaded and added to RC
+2026-12-14 23:45:01 - Resource compilation failed: 
+2026-12-14 23:45:01 - Loader source: exe_loader.cpp size=16228 md5=312b20118c7d70c25ee426627622a735
+2026-12-14 23:45:01 - Step 4: Encrypted strings replaced with build-time encryption
+2026-12-14 23:45:01 - Step 4: Authentication, decryption key, and embedded data replaced
+2026-12-14 23:45:01 - Step 4.5: Preparing Infector DLL...
+2026-12-14 23:45:01 - Infector DLL source prepared
+2026-12-14 23:45:01 - Subsystem flag: -mwindows
+2026-12-14 23:45:06 - Step 6: Compilation successful
+2026-12-14 23:45:06 - Step 6.5: Compiling Infector DLL...
+2026-12-14 23:45:10 - Infector DLL compilation successful
+2026-12-14 23:45:10 - Applying UPX compression to DLL...
+2026-12-14 23:45:11 - DLL UPX compression successful
+2026-12-14 23:45:11 - Uploading OMWOVCN-infector.bin to Catbox...
+2026-12-14 23:45:11 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/OMWOVCN-infector.bin, File size: 238080 bytes
+2026-12-14 23:45:11 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: OMWOVCN-infector.bin
+2026-12-14 23:45:11 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 238528 bytes
+2026-12-14 23:45:11 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-14 23:45:11 - Uploading OMWOVCN-infector.bin to R2...
+2026-12-14 23:45:11 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/OMWOVCN-infector.bin, File size: 238080 bytes
+2026-12-14 23:45:11 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/14/7d519c43309c47bbb32f3a24f19b3bf6.bin
+2026-12-14 23:45:11 - R2 Upload: Executing cURL request...
+2026-12-14 23:45:12 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-14 23:45:12 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/7d519c43309c47bbb32f3a24f19b3bf6.bin
+2026-12-14 23:45:12 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/7d519c43309c47bbb32f3a24f19b3bf6.bin
+2026-12-14 23:45:12 - Infector DLL uploaded: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/7d519c43309c47bbb32f3a24f19b3bf6.bin
+2026-12-14 23:45:12 - Cleaned up temporary source file
+2026-12-14 23:45:12 - Step 7: Attempting UPX compression...
+2026-12-14 23:45:12 - UPX found at: /usr/bin/upx
+2026-12-14 23:45:12 - Original file size: 682496 bytes
+2026-12-14 23:45:12 - UPX command: /usr/bin/upx --best --lzma '/usr/share/nginx/html/app/pages/UdLoggerBuilds/OMWOVCN-jurmangonmakeitout.exe' 2>&1
+2026-12-14 23:45:12 - UPX compression successful. Compressed size: 535040 bytes (reduced by 21.61%)
+2026-12-14 23:45:12 - Step 8: Uploading compiled loader to Catbox...
+2026-12-14 23:45:12 - Uploading OMWOVCN-jurmangonmakeitout.bin to Catbox...
+2026-12-14 23:45:12 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/OMWOVCN-jurmangonmakeitout.bin, File size: 535040 bytes
+2026-12-14 23:45:12 - DEBUG: CURLFile created, MIME type: application/octet-stream, Filename: OMWOVCN-jurmangonmakeitout.bin
+2026-12-14 23:45:15 - Catbox response debug - HTTP: 412, Response length: 16, Response: Invalid uploader, cURL Error: , Upload size: 535498 bytes
+2026-12-14 23:45:15 - Catbox upload failed with HTTP 412, falling back to R2
+2026-12-14 23:45:15 - Uploading OMWOVCN-jurmangonmakeitout.bin to R2...
+2026-12-14 23:45:15 - DEBUG: File path: /usr/share/nginx/html/app/pages/UdLoggerBuilds/OMWOVCN-jurmangonmakeitout.bin, File size: 535040 bytes
+2026-12-14 23:45:15 - R2 Upload: Starting upload to https://c70235c4752e73b04811e659c260af4f.r2.cloudflarestorage.com/udloga/uploads/2026/12/14/e246512cbb02c35d6df2989d14985ce3.bin
+2026-12-14 23:45:15 - R2 Upload: Executing cURL request...
+2026-12-14 23:45:15 - R2 response - HTTP: 200, Error: , Response: 
+2026-12-14 23:45:15 - R2 Upload Success. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/e246512cbb02c35d6df2989d14985ce3.bin
+2026-12-14 23:45:15 - R2 fallback successful: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/e246512cbb02c35d6df2989d14985ce3.bin
+2026-12-14 23:45:15 - Upload successful. URL: https://pub-543555f929b8414e8352b2a0af8a15ef.r2.dev/uploads/2026/12/14/e246512cbb02c35d6df2989d14985ce3.bin
+2026-12-14 23:45:15 - Uploading catbox URL to Pastebin for dynamic build links...
+2026-12-14 23:45:15 - Uploading to Pastebin...
+2026-12-14 23:45:15 - Pastebin upload successful: https://pastebin.com/nYmrbtFV
+2026-12-14 23:45:15 - Pastebin key: nYmrbtFV
+2026-12-14 23:45:15 - Pastebin key stored in build_links table
+2026-12-14 23:45:15 - Build information stored in database (Fresh Connection).
+2026-12-14 23:45:15 - Cleaned up compiled file
+2026-12-14 23:45:15 - Cleanup: Removed all temporary source and build files.
+2026-12-14 23:45:15 - === Build Stub Process Completed Successfully ===
